@@ -10,7 +10,7 @@ export const faqItems: readonly FaqItem[] = [
   {
     question: "How much is a callout?",
     answer:
-      "A callout for standard domestic plumbing and heating jobs is £100. Larger jobs are quoted first.",
+      "A callout for standard domestic plumbing and heating jobs is £70. Larger jobs are quoted first.",
   },
   {
     question: "Which areas do you cover?",
