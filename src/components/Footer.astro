@@ -1,0 +1,189 @@
+---
+import { footerLinks, practiceSummary } from '../data/chrome';
+import WaveGradient from './WaveGradient.astro';
+---
+
+<footer class="siteFooter">
+	<WaveGradient class="siteFooter__wave">
+		<div class="siteFooter__wash"></div>
+	</WaveGradient>
+	<div class="siteFooter__inner">
+		<div class="siteFooter__top">
+			<div class="siteFooter__brand">
+				<a class="siteFooter__logo" href="/">
+					<span class="siteFooter__name">Nigel Bass</span>
+					<span class="typeCaption">Plumbing &amp; Heating</span>
+				</a>
+				<p class="siteFooter__summary typeBody">{practiceSummary}</p>
+			</div>
+			<div class="siteFooter__nav">
+				<div class="siteFooter__column">
+					<p class="siteFooter__label typeUi">Site</p>
+					<div class="siteFooter__links">
+						{
+							footerLinks.map((link) => (
+								<a class="siteFooter__link typeUi" href={link.href}>
+									{link.label}
+								</a>
+							))
+						}
+					</div>
+				</div>
+				<div class="siteFooter__column">
+					<p class="siteFooter__label typeUi">Get in touch</p>
+					<div class="siteFooter__links">
+						{/* shortcut: phone and email go here once Nigel confirms them. */}
+						<a class="siteFooter__link typeUi" href="/contact">Send a message</a>
+						<span class="typeUi">Gas Safe registered</span>
+						<span class="typeUi">Enfield, London</span>
+					</div>
+				</div>
+			</div>
+		</div>
+		<p class="siteFooter__copyright typeBody">Copyright {new Date().getFullYear()} Nigel Bass Plumbing &amp; Heating</p>
+	</div>
+</footer>
+
+<style>
+	.siteFooter {
+		position: relative;
+		overflow: hidden;
+		background: var(--color-deep);
+		color: var(--color-white);
+		padding: 66px 30px calc(66px + env(safe-area-inset-bottom, 0px));
+	}
+
+	.siteFooter :global(.siteFooter__wave) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		max-width: 100%;
+		max-height: 100%;
+	}
+
+	.siteFooter__wash {
+		width: 100%;
+		height: 100%;
+		background: var(--color-deep);
+	}
+
+	.siteFooter__inner {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 40px;
+		max-width: 900px;
+		margin: 0 auto;
+	}
+
+	.siteFooter__top {
+		display: flex;
+		flex-direction: column;
+		gap: 36px;
+	}
+
+	.siteFooter__brand {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 16px;
+		max-width: 304px;
+	}
+
+	.siteFooter__logo {
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.siteFooter__name {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 34px;
+		line-height: 1.1;
+		letter-spacing: -1.2px;
+	}
+
+	.siteFooter__summary {
+		margin: 0;
+	}
+
+	.siteFooter__copyright {
+		margin: 0;
+		opacity: 0.7;
+	}
+
+	.siteFooter__nav {
+		display: flex;
+		flex-direction: column;
+		gap: 36px;
+	}
+
+	.siteFooter__column {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	.siteFooter__label {
+		margin: 0;
+		opacity: 0.5;
+	}
+
+	.siteFooter__links {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+	}
+
+	.siteFooter__link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	@media (min-width: 810px) {
+		.siteFooter__inner {
+			gap: 60px;
+		}
+
+		.siteFooter__top {
+			flex-direction: row;
+			align-items: flex-start;
+			justify-content: space-between;
+			gap: 40px;
+		}
+
+		.siteFooter__brand {
+			flex: none;
+			width: 348px;
+			max-width: none;
+		}
+
+		.siteFooter__summary {
+			max-width: 304px;
+		}
+
+		.siteFooter__nav {
+			flex-direction: row;
+			gap: 30px;
+		}
+
+		.siteFooter__column {
+			gap: 24px;
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.siteFooter__inner {
+			gap: 120px;
+		}
+
+		.siteFooter__nav {
+			gap: 60px;
+		}
+	}
+</style>

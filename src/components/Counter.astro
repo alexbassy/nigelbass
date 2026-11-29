@@ -1,0 +1,54 @@
+---
+// The server renders the final figure, so it reads right without JavaScript.
+// A script drops it to zero and counts up the first time it scrolls into view.
+interface Props {
+	value: number;
+	suffix: string;
+}
+
+const { value, suffix } = Astro.props;
+---
+
+<span data-js-counter data-value={value} data-suffix={suffix}>{value}{suffix}</span>
+
+<script>
+	const DURATION_MS = 1500;
+
+	function countUp(counter: HTMLElement, value: number, suffix: string) {
+		const start = performance.now();
+		const step = (now: number) => {
+			const progress = Math.min((now - start) / DURATION_MS, 1);
+			const eased = 1 - (1 - progress) ** 3;
+			counter.textContent = `${Math.round(value * eased)}${suffix}`;
+			if (progress < 1) requestAnimationFrame(step);
+		};
+		requestAnimationFrame(step);
+	}
+
+	function start(counter: HTMLElement) {
+		const value = Number(counter.dataset.value);
+		const suffix = counter.dataset.suffix ?? '';
+		if (!Number.isFinite(value)) return;
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+		counter.textContent = `0${suffix}`;
+		const observer = new IntersectionObserver((entries) => {
+			if (!entries.some((entry) => entry.isIntersecting)) return;
+			observer.disconnect();
+			countUp(counter, value, suffix);
+		});
+		observer.observe(counter);
+	}
+
+	const startCounters = () => {
+		for (const counter of document.querySelectorAll<HTMLElement>(
+			'[data-js-counter]:not([data-js-counter-ready])',
+		)) {
+			counter.setAttribute('data-js-counter-ready', '');
+			start(counter);
+		}
+	};
+
+	startCounters();
+	// Client-side navigations swap in new counters without running this script again.
+	document.addEventListener('astro:page-load', startCounters);
+</script>

@@ -1,0 +1,364 @@
+---
+import { heroFacts } from "../../data/home";
+import Button from "../Button.astro";
+import WaveGradient from "../WaveGradient.astro";
+---
+
+<section class="hero">
+  <WaveGradient
+    class="hero__wave"
+    flip
+    colors="#3059b2,#afc4ea"
+    amplitude={2.3}
+    blend={0.72}
+    softness={1.05}
+    frequency={3.6}
+  >
+    <div class="hero__wash"></div>
+  </WaveGradient>
+  <div class="hero__inner">
+    <div class="hero__intro">
+      <div class="hero__trusted" data-js-reveal>
+        <svg class="hero__badge" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M8 1.5 13.5 3.5v4c0 3.2-2.3 5.9-5.5 7-3.2-1.1-5.5-3.8-5.5-7v-4z" />
+          <path class="hero__badgeTick" d="m5.5 8 1.8 1.8L10.8 6.3" />
+        </svg>
+        <p class="typeCaption">Gas Safe registered · 30+ years’ experience</p>
+      </div>
+      <h1 class="hero__title typeDisplay" data-js-reveal>
+        Reliable plumbing and heating<br class="hero__break" />{" "}
+        <span class="hero__accent">across all of London</span>
+      </h1>
+    </div>
+    <p class="hero__support typeBody" data-js-reveal>
+      Leaks, boilers, radiators and full renovations, from an Enfield-based
+      engineer with over 30 years in the trade.
+    </p>
+    <Button href="/contact" reveal>Get in touch</Button>
+  </div>
+  <section class="hero__reviews" aria-label="Prices">
+    {
+      heroFacts.map((fact) => (
+        <div class:list={["hero__review", fact.modifier]}>
+          <p class="hero__factLabel typeCaption">{fact.label}</p>
+          <p class="typeSmall">{fact.text}</p>
+        </div>
+      ))
+    }
+  </section>
+</section>
+
+<style>
+  .hero {
+    /* Fast out of the gate and a long quiet settle, like a critically damped spring. */
+    --hero-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+    position: relative;
+    width: 100%;
+    max-width: var(--page-width);
+    margin: 0 auto;
+    padding: 36px 20px 0;
+  }
+
+  .hero :global(.hero__wave) {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: 0;
+    width: 100vw;
+    height: 100%;
+    transform: translateX(-50%);
+  }
+
+  .hero__wash {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #bbc8e4 0%, var(--color-canvas) 80%);
+    opacity: 0.9;
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero__inner :global(.button) {
+    margin-top: 24px;
+  }
+
+  .hero__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    max-width: 600px;
+  }
+
+  .hero__trusted {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px 6px 8px;
+    border: 0;
+    border-radius: 40px;
+    background: var(--color-white);
+  }
+
+  .hero__badge {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: var(--color-navy);
+  }
+
+  .hero__badgeTick {
+    fill: none;
+    stroke: var(--color-white);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .hero__break {
+    display: none;
+  }
+
+  .hero__accent {
+    font-style: italic;
+    color: var(--color-blue);
+  }
+
+  .hero__title {
+    font-size: 34px;
+    text-wrap: pretty;
+  }
+
+  .hero__support {
+    max-width: 28rem;
+    color: var(--color-navy);
+    text-wrap: pretty;
+  }
+
+  .hero__reviews {
+    display: none;
+  }
+
+  /* The review cards land after the hero's lines, which reveal with the rest of the page. */
+  @keyframes hero-card-in {
+    from {
+      opacity: 0;
+      translate: 0 48px;
+      scale: 0.94;
+      filter: blur(10px);
+    }
+  }
+
+  /* As the page scrolls away, the copy lags behind and dims while the review cards pull ahead, so the two read as layers at different depths. */
+  @keyframes hero-recede {
+    to {
+      translate: 0 64px;
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes hero-approach {
+    to {
+      translate: 0 -72px;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__inner {
+        animation: hero-recede linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 70vh;
+      }
+
+      .hero__reviews {
+        animation: hero-approach linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 70vh;
+      }
+    }
+  }
+
+
+  /* On a phone the badge shrinks to a small pill, and the extra room above and below it sets the headline lower, nearer the middle of the first screen. */
+  @media (max-width: 809.98px) {
+    .hero {
+      padding-top: 56px;
+    }
+
+    .hero__intro {
+      gap: 32px;
+    }
+
+    .hero__trusted {
+      gap: 5px;
+      padding: 4px 12px 4px 5px;
+    }
+
+    .hero__trusted .typeCaption {
+      font-size: 12px;
+    }
+
+  }
+
+  @media (min-width: 810px) {
+    .hero {
+      padding-top: 64px;
+      padding-bottom: 40px;
+    }
+
+    .hero__inner {
+      gap: 28px;
+    }
+
+    .hero__inner :global(.button) {
+      margin-top: 28px;
+    }
+
+    .hero__title {
+      font-size: 38px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .hero {
+      padding-top: 68px;
+      padding-bottom: 0;
+    }
+
+    .hero__intro {
+      align-items: flex-start;
+      gap: 32px;
+      max-width: 640px;
+    }
+
+    .hero__inner {
+      align-items: flex-start;
+      gap: 28px;
+      max-width: 900px;
+      padding: 15px 0;
+      text-align: left;
+    }
+
+    .hero__inner :global(.button) {
+      margin-top: 20px;
+    }
+
+    .hero__break {
+      display: block;
+    }
+
+    .hero__title {
+      max-width: 560px;
+    }
+
+    .hero__accent {
+      white-space: nowrap;
+    }
+
+    .hero__support {
+      width: auto;
+      max-width: 480px;
+    }
+
+    .hero__reviews {
+      display: block;
+      position: absolute;
+      z-index: 1;
+      top: 70px;
+      right: 80px;
+      width: 350px;
+      height: 380px;
+    }
+
+    .hero__review {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin: 0;
+      padding: 18px 20px;
+      border: 0;
+      border-radius: 20px;
+      background: var(--color-white);
+      box-shadow:
+        0px 0px 0px 1px rgba(0, 0, 0, 0.012),
+        0px 2px 4px -1px rgba(0, 0, 0, 0.03),
+        0px 8px 12px -4px rgba(0, 0, 0, 0.028),
+        0px 16px 24px -8px rgba(0, 0, 0, 0.025),
+        0px 32px 48px -16px rgba(0, 0, 0, 0.022),
+        0px 56px 80px -24px rgba(0, 0, 0, 0.02);
+    }
+
+    .hero__review.-back {
+      z-index: 2;
+      top: 0;
+      left: 0;
+      width: 260px;
+      animation:
+        hero-float-back 5.5s ease-in-out infinite alternate,
+        hero-card-in 1400ms var(--hero-ease) 520ms both;
+    }
+
+    .hero__review.-front {
+      z-index: 1;
+      top: 140px;
+      right: 0;
+      width: 290px;
+      animation:
+        hero-float-front 5.5s ease-in-out infinite alternate,
+        hero-card-in 1400ms var(--hero-ease) 680ms both;
+    }
+
+    @keyframes hero-float-back {
+      from {
+        transform: translateY(4px) rotate(13deg);
+      }
+
+      to {
+        transform: translateY(-10px) rotate(13deg);
+      }
+    }
+
+    @keyframes hero-float-front {
+      from {
+        transform: translateY(-3px) rotate(2deg) skewY(-0.5deg);
+      }
+
+      to {
+        transform: translateY(7px) rotate(2deg) skewY(0.5deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero__review.-back,
+      .hero__review.-front {
+        animation: none;
+      }
+
+      .hero__review.-back {
+        transform: rotate(13deg);
+      }
+
+      .hero__review.-front {
+        transform: rotate(2deg);
+      }
+    }
+
+    .hero__factLabel {
+      color: var(--color-blue);
+    }
+  }
+</style>

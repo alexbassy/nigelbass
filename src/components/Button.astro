@@ -1,0 +1,34 @@
+---
+// A link when given `href`, otherwise a form's submit button.
+interface Props {
+	href?: string;
+	size?: 'big' | 'small';
+	variant?: 'dark' | 'light';
+	/** Rises into place as it scrolls into view. */
+	reveal?: boolean;
+}
+
+const { href, size = 'big', variant = 'dark', reveal = false } = Astro.props;
+const modifier = variant === 'light' ? '-light' : '-dark';
+const sizeModifier = size === 'small' ? '-small' : undefined;
+const Element = href ? 'a' : 'button';
+---
+
+<Element
+	class:list={['button', modifier, sizeModifier]}
+	href={href}
+	type={href ? undefined : 'submit'}
+	data-js-reveal={reveal ? '' : undefined}
+>
+	<span class="button__label typeUi"><slot /></span>
+	<span class="button__icon" aria-hidden="true">
+		<svg class="button__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+			<path
+				d="M3 8h10M9 4l4 4-4 4"
+				stroke="currentColor"
+				stroke-width="1.6"
+				stroke-linecap="round"
+				stroke-linejoin="round"></path>
+		</svg>
+	</span>
+</Element>

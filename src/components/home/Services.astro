@@ -1,0 +1,56 @@
+---
+import Button from '../Button.astro';
+import ServiceCards from '../ServiceCards.astro';
+---
+
+<section id="services" class="services">
+	<div class="services__intro" data-js-reveal>
+		<h2 class="typeDisplay">What I do</h2>
+		<p class="services__lead typeLead">
+			Domestic plumbing and heating for a £100 callout, and larger jobs quoted up front.
+		</p>
+	</div>
+	<ServiceCards headingLevel={3} />
+	<Button href="/services" reveal>All services</Button>
+</section>
+
+<style>
+	.services {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 20px;
+		width: 100%;
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 0 10px;
+		scroll-margin-top: var(--header-offset);
+	}
+
+	.services__intro {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		text-align: center;
+	}
+
+	.services__lead {
+		color: var(--color-blue);
+	}
+
+	@media (min-width: 810px) {
+		.services {
+			gap: 48px;
+		}
+
+		.services__intro {
+			gap: 16px;
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.services {
+			padding: 0;
+		}
+	}
+</style>

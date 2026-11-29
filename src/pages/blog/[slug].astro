@@ -1,27 +1,319 @@
 ---
-import { getCollection, render } from "astro:content";
-import Layout from "../../layouts/Layout.astro";
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import PostCards from '../../components/PostCards.astro';
+import Layout from '../../layouts/Layout.astro';
+import { formatDate, postHref, publishedPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  return (await getCollection("blog")).map((post) => ({
-    params: { slug: post.id },
-    props: { post },
-  }));
+	// Newest first, so `previous` is the newer post.
+	const posts = await publishedPosts();
+	return posts.map((post, index) => ({
+		params: { slug: post.id },
+		props: {
+			post,
+			previous: posts[index + 1],
+			next: posts[index - 1],
+			more: posts.filter((other) => other !== post).slice(0, 2),
+		},
+	}));
 }
 
-const { post } = Astro.props;
+const { post, previous, next, more } = Astro.props;
 const { Content } = await render(post);
+const { title, description, pubDate, author, cover, coverAlt, coverCredit } = post.data;
 ---
 
 <Layout
-  title={`${post.data.title} • Nigel Bass Plumbing & Heating`}
-  description={post.data.description}
+	title={`${title} • Nigel Bass Plumbing & Heating`}
+	description={description}
+	shareType="article"
+	shareImage={cover && { url: new URL(cover.src, Astro.site).href, width: cover.width, height: cover.height }}
+	viewTransitions
 >
-  <article>
-    <h1>{post.data.title}</h1>
-    <time datetime={post.data.pubDate.toISOString()}>
-      {post.data.pubDate.toLocaleDateString("en-GB", { dateStyle: "long" })}
-    </time>
-    <Content />
-  </article>
+	<main class="postPage">
+		<article class="postPage__post">
+			<header class="postPage__head">
+				<div class="postPage__meta" data-js-reveal>
+					<Breadcrumb
+						trail={[
+							{ name: 'Home', href: '/' },
+							{ name: 'Blog', href: '/blog' },
+						]}
+						current={{ name: title, href: postHref(post) }}
+					/>
+				</div>
+				<h1 class="postPage__title typeTitle" data-js-reveal>{title}</h1>
+				<p class="postPage__excerpt typeBody" data-js-reveal>{description}</p>
+				<div class="postPage__byline" data-js-reveal>
+					<span class="typeBody">{author}</span>
+					<time class="postPage__date typeBody" datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+				</div>
+			</header>
+			{
+				cover && (
+					<figure class="postPage__figure" data-js-reveal>
+						<Image
+							class="postPage__cover"
+							src={cover}
+							alt={coverAlt}
+							widths={[600, 800, 1100, 1600]}
+							sizes="(min-width: 1200px) 1100px, calc(100vw - 80px)"
+							priority
+						/>
+						{coverCredit && <figcaption class="postPage__credit typeFine">{coverCredit}</figcaption>}
+					</figure>
+				)
+			}
+			<div class="postPage__body">
+				<Content />
+			</div>
+		</article>
+		{
+			(previous || next) && (
+				<nav class="postPage__nav" aria-label="More posts by date">
+					{previous && <a class="postPage__step typeUi" href={postHref(previous)} rel="prev">‹ Previous</a>}
+					{next && <a class="postPage__step -next typeUi" href={postHref(next)} rel="next">Next ›</a>}
+				</nav>
+			)
+		}
+		{
+			more.length > 0 && (
+				<section class="postPage__more">
+					<h2 class="postPage__moreTitle typeDisplay">More from the blog</h2>
+					<PostCards posts={more} headingLevel={3} />
+					<Button href="/blog">Read all posts</Button>
+				</section>
+			)
+		}
+	</main>
 </Layout>
+
+<style>
+	.postPage {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 32px 10px 80px;
+	}
+
+	.postPage__post {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		width: 100%;
+	}
+
+	.postPage__head {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 20px;
+		padding: 0 20px;
+		text-align: center;
+	}
+
+	.postPage__meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		align-self: stretch;
+		margin-bottom: 16px;
+		text-align: left;
+	}
+
+
+
+
+
+	.postPage__excerpt {
+		max-width: 632px;
+		color: var(--color-ink);
+	}
+
+	.postPage__byline {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 10px 20px;
+	}
+
+
+
+	.postPage__date {
+		color: var(--color-charcoal);
+	}
+
+	.postPage__figure {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+		width: calc(100% - 60px);
+		margin: 58px 0 0;
+	}
+
+	/* A tall cover is cropped rather than stretching the page. */
+	.postPage__cover {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: 690px;
+		border-radius: 24px;
+		object-fit: cover;
+	}
+
+	.postPage__credit {
+		color: var(--color-slate);
+	}
+
+	/* The post body is Markdown, so its elements take the type styles from here. */
+	.postPage__body > :global(*) {
+		margin: 20px 0 0;
+	}
+
+	.postPage__body > :global(:first-child) {
+		margin-top: 0;
+	}
+
+	.postPage__body :global(p),
+	.postPage__body :global(li) {
+		font-size: 20px;
+		line-height: 1.55;
+		letter-spacing: -0.02em;
+	}
+
+	.postPage__body :global(h2) {
+		margin-top: 40px;
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 38px;
+		line-height: 1.2;
+		letter-spacing: -1.5px;
+		color: var(--color-ink);
+	}
+
+	.postPage__body :global(h3) {
+		margin-top: 40px;
+		font-weight: 600;
+		font-size: 36px;
+		line-height: 1.2;
+		letter-spacing: -1.5px;
+	}
+
+	.postPage__body :global(ul),
+	.postPage__body :global(ol) {
+		margin-top: 32px;
+		padding-left: 26px;
+	}
+
+	.postPage__body :global(a) {
+		color: inherit;
+		text-underline-offset: 0.15em;
+	}
+
+	/* A thin rule on the left, and quieter, italic text. */
+	.postPage__body :global(blockquote) {
+		padding-left: 22px;
+		border-left: 2px solid var(--color-fog);
+		font-style: italic;
+		font-size: 16px;
+		color: var(--color-slate);
+	}
+
+	.postPage__body :global(img) {
+		max-width: 100%;
+		height: auto;
+		border-radius: 16px;
+	}
+
+	@media (max-width: 1199.98px) {
+		.postPage__body :global(p),
+		.postPage__body :global(li) {
+			font-size: 18px;
+		}
+
+		.postPage__body :global(h3) {
+			font-size: 28px;
+		}
+	}
+
+	@media (max-width: 809.98px) {
+		.postPage__body :global(h2) {
+			font-size: 26px;
+		}
+	}
+
+	.postPage__body {
+		width: calc(100% - 20px);
+		margin-top: 58px;
+	}
+
+	.postPage__nav {
+		display: flex;
+		width: 100%;
+		margin-top: 60px;
+	}
+
+	.postPage__step {
+		color: var(--color-ink);
+		text-decoration: none;
+	}
+
+	.postPage__step.-next {
+		margin-left: auto;
+	}
+
+	.postPage__more {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 28px;
+		width: 100%;
+		max-width: 900px;
+		margin-top: 100px;
+	}
+
+	.postPage__moreTitle {
+		text-align: center;
+	}
+
+	@media (min-width: 1200px) {
+		.postPage {
+			padding: 32px 0 100px;
+		}
+
+		.postPage__post,
+		.postPage__nav {
+			max-width: 800px;
+		}
+
+		.postPage__head {
+			align-items: flex-start;
+			padding: 0;
+			text-align: left;
+		}
+
+		.postPage__byline {
+			justify-content: flex-start;
+		}
+
+		.postPage__excerpt {
+			max-width: 720px;
+		}
+
+		/* The cover is wider than the text and stays centred on it. */
+		.postPage__figure {
+			width: 1100px;
+			max-width: calc(100vw - 40px);
+		}
+
+		.postPage__body {
+			width: 100%;
+		}
+	}
+</style>

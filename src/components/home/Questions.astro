@@ -1,0 +1,68 @@
+---
+import { faqItems } from '../../data/faq';
+import Faq from '../Faq.astro';
+---
+
+<section id="faq" class="questions">
+	<div class="questions__intro" data-js-reveal>
+		<h2 class="typeDisplay">FAQS</h2>
+		<p class="questions__lead typeLead">Anything else? Send me a message.</p>
+	</div>
+	<div class="questions__list" data-js-reveal>
+		<Faq items={faqItems} />
+	</div>
+</section>
+
+<style>
+	.questions {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		width: 100%;
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 0 10px;
+		scroll-margin-top: var(--header-offset);
+	}
+
+	.questions__intro {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		/* Centred on phones, like the other section headings. */
+		text-align: center;
+	}
+
+	.questions__lead {
+		color: var(--color-blue);
+	}
+
+	@media (min-width: 810px) {
+		.questions {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: 78px;
+			padding: 0 10px 0 30px;
+		}
+
+		.questions__intro {
+			flex: 1;
+			gap: 16px;
+			text-align: start;
+		}
+
+		.questions__list {
+			width: 371px;
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.questions {
+			padding: 0 0 0 30px;
+		}
+
+		.questions__list {
+			width: 426px;
+		}
+	}
+</style>

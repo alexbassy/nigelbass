@@ -1,0 +1,102 @@
+---
+import { steps } from '../../data/home';
+---
+
+<section id="process" class="process">
+	<div class="process__intro" data-js-reveal>
+		<h2 class="process__title typeDisplay">How it works</h2>
+		<p class="process__lead typeLead">
+			Whether it’s a dripping tap or a full office refit, every job starts the same way, and you
+			always know <strong class="process__emphasis">what it’ll cost</strong> before I start.
+		</p>
+	</div>
+	<ol class="process__steps">
+		{
+			steps.map((step) => (
+				<li class="process__step" data-js-reveal>
+					<span class="process__number typeCardTitle">{step.number}</span>
+					<h3 class="typeCardTitle">{step.title}</h3>
+					<p class="process__body typeBody">{step.body}</p>
+				</li>
+			))
+		}
+	</ol>
+</section>
+
+<style>
+	.process {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 20px;
+		width: 100%;
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 0 10px;
+		scroll-margin-top: var(--header-offset);
+	}
+
+	.process__intro {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 16px;
+		text-align: center;
+	}
+
+	.process__lead {
+		color: var(--color-navy);
+		text-align: center;
+	}
+
+	.process__emphasis {
+		font-weight: 700;
+		font-style: italic;
+	}
+
+	.process__steps {
+		display: grid;
+		gap: 10px;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.process__step {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: 25px;
+		border: 1px solid var(--color-line-soft);
+		border-radius: 20px;
+		background: var(--color-white);
+	}
+
+	.process__number {
+		align-self: flex-start;
+		margin-bottom: 20px;
+		padding: 5px 15px;
+		border: 1px solid var(--color-line-soft);
+		border-radius: 13px;
+		background: var(--color-canvas);
+	}
+
+	.process__body {
+		color: var(--color-charcoal);
+		opacity: 0.8;
+	}
+
+	@media (min-width: 810px) {
+		.process__steps {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.process {
+			gap: 48px;
+			padding: 0;
+		}
+	}
+</style>

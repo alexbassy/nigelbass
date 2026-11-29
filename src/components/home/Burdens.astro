@@ -1,0 +1,170 @@
+---
+import { burdens, responses } from '../../data/home';
+---
+
+<section class="burdens">
+	<div class="burdens__card">
+		<div class="burdens__column" data-js-reveal>
+			<h2 class="burdens__heading typeCardTitle">Your Problem</h2>
+			<ul class="burdens__list -problem">
+				{
+					burdens.map((burden) => (
+						<li class="burdens__item typeBody">
+							<svg class="burdens__icon -cross" viewBox="0 0 20 20" aria-hidden="true">
+								<circle class="burdens__iconRing" cx="10" cy="10" r="9.5" />
+								<path class="burdens__iconMark" d="M7 7l6 6M13 7l-6 6" />
+							</svg>
+							{burden}
+						</li>
+					))
+				}
+			</ul>
+		</div>
+		<div class="burdens__column" data-js-reveal>
+			<h2 class="burdens__heading -solution typeCardTitle">How I fix it</h2>
+			<ul class="burdens__list -solution">
+				{
+					responses.map((response) => (
+						<li class="burdens__item typeBody">
+							<svg class="burdens__icon -check" viewBox="0 0 20 20" aria-hidden="true">
+								<circle class="burdens__iconRing" cx="10" cy="10" r="10" />
+								<path class="burdens__iconMark" d="M6 10.4l2.6 2.6L14 7.6" />
+							</svg>
+							{response}
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	.burdens {
+		width: 100%;
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 0 10px;
+	}
+
+	.burdens__card {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		padding: 10px;
+		border: 1px solid var(--color-line-soft);
+		border-radius: 25px;
+		background: var(--color-white);
+		box-shadow: 0 10px 30px rgba(6, 38, 76, 0.04);
+	}
+
+	.burdens__column {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+		min-width: 0;
+	}
+
+	.burdens__heading {
+		padding-top: 10px;
+		text-align: center;
+	}
+
+	.burdens__heading.-solution {
+		font-weight: 600;
+		color: var(--color-blue);
+	}
+
+	.burdens__list {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		width: 100%;
+		margin: 0;
+		padding: 20px;
+		border: 1px solid var(--color-line-soft);
+		border-radius: 20px;
+		list-style: none;
+	}
+
+	.burdens__list.-problem {
+		background: var(--color-canvas);
+	}
+
+	.burdens__list.-solution {
+		border-style: solid;
+		border-color: var(--color-deep);
+		background: var(--color-navy);
+	}
+
+	.burdens__list.-solution .burdens__item {
+		color: var(--color-canvas);
+	}
+
+	.burdens__item {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.burdens__icon {
+		display: block;
+		width: 20px;
+		height: 20px;
+		flex: none;
+		fill: none;
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.burdens__icon.-cross .burdens__iconRing {
+		fill: var(--color-white);
+		stroke: var(--color-line);
+		stroke-width: 1;
+	}
+
+	.burdens__icon.-cross .burdens__iconMark {
+		stroke: var(--color-alert);
+		stroke-width: 1.4;
+	}
+
+	.burdens__icon.-check .burdens__iconRing {
+		fill: var(--color-white);
+	}
+
+	.burdens__icon.-check .burdens__iconMark {
+		stroke: var(--color-navy);
+		stroke-width: 1.8;
+	}
+
+	@media (min-width: 1200px) {
+		.burdens {
+			padding: 0;
+		}
+	}
+
+	@media (min-width: 810px) {
+		.burdens__card {
+			flex-direction: row;
+			gap: 10px;
+			padding: 25px;
+		}
+
+		.burdens__column {
+			flex: 1 1 0;
+			gap: 20px;
+		}
+
+		.burdens__heading {
+			padding-top: 0;
+		}
+
+		.burdens__list {
+			gap: 17px;
+			height: 100%;
+			padding: 25px;
+		}
+	}
+</style>

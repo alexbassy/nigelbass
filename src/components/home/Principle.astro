@@ -1,0 +1,108 @@
+---
+---
+
+<section id="intro" class="principle">
+	<div class="principle__heading" data-js-reveal>
+		<p class="principle__eyebrow typeBody">Plumbing &amp; Heating</p>
+		<h2 class="principle__title typeDisplay">
+			One engineer, <span class="principle__titleLine">from the first call to the last fitting</span>
+		</h2>
+	</div>
+	<div class="principle__body">
+		<div class="principle__intro" data-js-reveal>
+			<p class="typeBody">You might be dealing with:</p>
+			<ul class="principle__feelings">
+				<li class="principle__feeling typeBody">
+					<strong class="principle__strong">A leak</strong> or a burst pipe that needs sorting today.
+				</li>
+				<li class="principle__feeling typeBody">
+					<strong class="principle__strong">A boiler</strong> that’s playing up just as the weather turns.
+				</li>
+				<li class="principle__feeling typeBody">
+					<strong class="principle__strong">A renovation</strong> or office fit-out that needs a plumber who turns up.
+				</li>
+			</ul>
+			<p class="typeBody">I’ve been doing this for over 30 years, and I work by one rule:</p>
+		</div>
+		<div class="principle__outro" data-js-reveal>
+			<p class="principle__statement typeBody">
+				do the job properly, explain what I’m doing, and leave the place as I found it.
+			</p>
+			<p class="typeBody">
+				No upselling, no vanishing halfway through. Just a Gas Safe registered engineer who gets it
+				fixed so you can <strong class="principle__strong">stop worrying</strong> about it.
+			</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.principle {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 20px;
+		width: 100%;
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 0 20px;
+		scroll-margin-top: var(--header-offset);
+	}
+
+	.principle__heading {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
+	}
+
+	.principle__eyebrow {
+		font-weight: 600;
+		color: var(--color-blue-soft);
+	}
+
+	.principle__title {
+		text-align: center;
+	}
+
+	.principle__titleLine {
+		display: block;
+	}
+
+		.principle__body {
+		display: flow-root;
+		width: 100%;
+		color: var(--color-navy);
+	}
+
+	.principle__intro > * + *,
+	.principle__outro > * + * {
+		margin-top: 20px;
+	}
+
+	/* The principle reads on from the intro's last line. */
+	.principle__outro {
+		margin-top: 6px;
+	}
+
+	.principle__feelings {
+		margin: 0;
+		padding-left: 1.25em;
+		list-style: disc;
+	}
+
+	.principle__strong,
+	.principle__statement {
+		font-weight: 700;
+	}
+
+	@media (min-width: 810px) {
+		.principle {
+			gap: 35px;
+		}
+
+		.principle__heading {
+			gap: 18px;
+		}
+	}
+</style>

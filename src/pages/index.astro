@@ -1,20 +1,44 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import About from '../components/home/About.astro';
+import Blog from '../components/home/Blog.astro';
+import Burdens from '../components/home/Burdens.astro';
+import Fields from '../components/home/Fields.astro';
+import Hero from '../components/home/Hero.astro';
+import Principle from '../components/home/Principle.astro';
+import Process from '../components/home/Process.astro';
+import Questions from '../components/home/Questions.astro';
+import Services from '../components/home/Services.astro';
+import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout>
-  <h1>Plumbing and heating across London</h1>
-  <p>
-    Gas Safe registered engineer with over 30 years' experience, based in
-    Enfield. Callouts from £100.
-  </p>
-  <p><a href="/contact">Get in touch</a></p>
-  <!-- Temporary: remove with src/pages/design/ once a direction is chosen. -->
-  <h2>Design concepts</h2>
-  <ul>
-    <li><a href="/design/pipes">Pipes &amp; valves</a></li>
-    <li><a href="/design/pipe-map">Pipe map</a></li>
-    <li><a href="/design/underwater">Underwater world</a></li>
-    <li><a href="/design/flood">Leak &amp; flood</a></li>
-  </ul>
+<Layout viewTransitions>
+	<main class="home">
+		<div class="home__stack">
+			<Hero />
+			<Principle />
+			<Burdens />
+			<Fields />
+			<Services />
+			<Process />
+			<About />
+			<Questions />
+			<Blog />
+		</div>
+	</main>
 </Layout>
+
+<style>
+	.home__stack {
+		display: flex;
+		flex-direction: column;
+		gap: 80px;
+		padding-bottom: 80px;
+	}
+
+	@media (min-width: 1200px) {
+		.home__stack {
+			gap: 100px;
+			padding-bottom: 100px;
+		}
+	}
+</style>

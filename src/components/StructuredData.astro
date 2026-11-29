@@ -1,0 +1,12 @@
+---
+// JSON-LD structured data for search engines.
+interface Props {
+	data: object;
+}
+
+const { data } = Astro.props;
+// Escaping `<` keeps a name from closing the script early.
+const json = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<script type="application/ld+json" set:html={json} />

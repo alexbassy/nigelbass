@@ -1,0 +1,156 @@
+---
+// Posts as cards: the cover, title, excerpt, and date. The title is a heading that links to
+// the post, and the link covers the whole card, so the link text is the title alone.
+import { Image } from 'astro:assets';
+import { formatDate, type Post, postHref } from '../lib/posts';
+
+interface Props {
+	posts: Post[];
+	/** One level below the heading of the section the cards sit in. */
+	headingLevel: 2 | 3;
+	/** Each card rises into place as it scrolls into view. */
+	reveal?: boolean;
+}
+
+const { posts, headingLevel, reveal = false } = Astro.props;
+const Heading = `h${headingLevel}` as const;
+// A card is the full width below 420px, half the grid (less the gap) up to 1200px, and 445px from there.
+const coverSizes =
+	'(min-width: 1200px) 445px, (min-width: 810px) calc(50vw - 22px), (min-width: 420px) calc(50vw - 15px), calc(100vw - 20px)';
+---
+
+<ul class="postCards">
+	{
+		posts.map((post) => (
+			<li data-js-reveal={reveal ? '' : undefined}>
+				<article class="postCards__card">
+					{post.data.cover ? (
+						<Image
+							class="postCards__cover"
+							src={post.data.cover}
+							alt=""
+							widths={[400, 600, 900]}
+							sizes={coverSizes}
+						/>
+					) : (
+						<div class="postCards__cover -blank" />
+					)}
+					<div class="postCards__text">
+						<Heading class="postCards__title typePostTitle">
+							<a class="postCards__link" href={postHref(post)}>
+								{post.data.title}
+							</a>
+						</Heading>
+						<p class="postCards__excerpt typeBody">{post.data.description}</p>
+						<time class="postCards__date typeCaption" datetime={post.data.pubDate.toISOString()}>
+							{formatDate(post.data.pubDate)}
+						</time>
+					</div>
+				</article>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	.postCards {
+		display: grid;
+		align-items: start;
+		gap: 40px 24px;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.postCards__card {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
+	/* No lone word on a title's or excerpt's last line. */
+	.postCards__title,
+	.postCards__excerpt {
+		text-wrap: pretty;
+	}
+
+	.postCards__link {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	/* The title's link stretches over the whole card, so the cover is clickable too. */
+	.postCards__link::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 16px;
+	}
+
+	.postCards__card:hover .postCards__link {
+		color: var(--color-blue);
+	}
+
+	.postCards__link:focus-visible {
+		outline: none;
+	}
+
+	.postCards__link:focus-visible::after {
+		outline: 2px solid var(--color-blue);
+		outline-offset: 6px;
+	}
+
+	.postCards__cover {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 370 / 312;
+		border-radius: 16px;
+		object-fit: cover;
+	}
+
+	/* A post without a photo gets a plain panel, so the grid stays even. */
+	.postCards__cover.-blank {
+		background: linear-gradient(to bottom, var(--color-periwinkle), var(--color-mist));
+	}
+
+	.postCards__text {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+
+	.postCards__date {
+		color: var(--color-slate);
+	}
+
+	.postCards__excerpt {
+		display: -webkit-box;
+		overflow: hidden;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 3;
+		line-clamp: 3;
+	}
+
+	/* Two narrow columns sit as far apart as the cards sit from the screen edges. */
+	@media (min-width: 420px) {
+		.postCards {
+			grid-template-columns: 1fr 1fr;
+			column-gap: 10px;
+		}
+	}
+
+	@media (min-width: 810px) {
+		.postCards {
+			column-gap: 24px;
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.postCards__cover {
+			aspect-ratio: 445 / 291;
+		}
+	}
+</style>

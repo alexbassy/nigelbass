@@ -1,0 +1,112 @@
+---
+import { headerLinks } from '../data/chrome';
+import Button from './Button.astro';
+import Menu from './Menu.astro';
+---
+
+<header class="siteHeader" transition:persist="site-header">
+	<div class="siteHeader__bar">
+		<a class="siteHeader__logo" href="/">
+			<span class="siteHeader__name">Nigel Bass</span>
+			<span class="siteHeader__trade typeCaption">Plumbing &amp; Heating</span>
+		</a>
+		<nav class="siteHeader__nav" aria-label="Primary">
+			{
+				headerLinks.map((link) => (
+					<a class="siteHeader__link typeNav" href={link.href}>
+						{link.label}
+					</a>
+				))
+			}
+			<Button href="/contact" size="small">Contact</Button>
+		</nav>
+		<div class="siteHeader__menu">
+			<Menu links={[...headerLinks]}>
+				<Button slot="contact" href="/contact" size="small">Contact</Button>
+			</Menu>
+		</div>
+	</div>
+</header>
+
+<style>
+	.siteHeader {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		background: rgba(255, 255, 255, 0.92);
+		border-bottom: 1px solid var(--color-line);
+		backdrop-filter: blur(45px);
+		transition:
+			background-color 300ms ease,
+			border-color 300ms ease;
+	}
+
+	/* With the menu open, the header and the sheet below it read as one white surface. */
+	.siteHeader:has(:global(.siteMenu.-open)) {
+		background: var(--color-white);
+		border-bottom-color: transparent;
+	}
+
+	.siteHeader__bar {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		max-width: var(--page-width);
+		margin: 0 auto;
+		padding: 10px 16px;
+	}
+
+	/* A text wordmark until Nigel has a logo. */
+	.siteHeader__logo {
+		display: flex;
+		flex-direction: column;
+		flex: none;
+		color: var(--color-navy);
+		text-decoration: none;
+	}
+
+	.siteHeader__name {
+		font-family: var(--font-display);
+		font-weight: 700;
+		font-size: 26px;
+		line-height: 1.1;
+		letter-spacing: -1px;
+	}
+
+	.siteHeader__trade {
+		color: var(--color-blue);
+	}
+
+	.siteHeader__nav {
+		display: none;
+		align-items: center;
+		gap: 4px;
+	}
+
+	.siteHeader__nav :global(.button) {
+		margin-left: 12px;
+	}
+
+	.siteHeader__link {
+		padding: 4px 12px;
+	}
+
+	.siteHeader__menu {
+		display: block;
+	}
+
+	@media (min-width: 1200px) {
+		.siteHeader__bar {
+			padding: 10px var(--page-gutter);
+		}
+
+		.siteHeader__nav {
+			display: flex;
+		}
+
+		.siteHeader__menu {
+			display: none;
+		}
+	}
+</style>

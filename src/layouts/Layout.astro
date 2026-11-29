@@ -1,43 +1,143 @@
 ---
-import "../styles/global.css";
+import { Font } from 'astro:assets';
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import '../styles/typography.css';
+import BackToTop from '../components/BackToTop.astro';
+import ClosingCtaBlock from '../components/ClosingCtaBlock.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface ShareImage {
+	/** Absolute. */
+	url: string;
+	width: number;
+	height: number;
+}
 
 interface Props {
-  title?: string;
-  description?: string;
+	title?: string;
+	description?: string;
+	/** How a shared link to the page previews: `article` for a post. */
+	shareType?: 'website' | 'article';
+	/** The preview image. */
+	shareImage?: ShareImage;
+	/** Crossfade between pages. */
+	viewTransitions?: boolean;
+	/** Keeps the page out of search results. */
+	noindex?: boolean;
 }
 
 const {
-  title = "Nigel Bass • Plumbing & Heating Engineer, Enfield & London",
-  description = "Gas Safe registered plumbing and heating engineer with over 30 years' experience, based in Enfield and covering all of London.",
+	title = 'Nigel Bass • Plumbing & Heating Engineer, Enfield & London',
+	description = 'Gas Safe registered plumbing and heating engineer with over 30 years’ experience, based in Enfield and covering all of London.',
+	shareType = 'website',
+	shareImage,
+	viewTransitions = false,
+	noindex = false,
 } = Astro.props;
+// The page's one address (ADR-0004): no trailing slash, `.html`, or query string.
+// The build names the homepage `/index.html` and other pages `/contact.html`.
 const canonical = new URL(
-  Astro.url.pathname.replace(/(\/index)?(\.html|\/)$/, "") || "/",
-  Astro.site,
+	Astro.url.pathname.replace(/(\/index)?(\.html|\/)$/, '') || '/',
+	Astro.site,
 ).href;
+// Only the homepage hero sets Bodoni in italic above the fold. Elsewhere its
+// preload took bandwidth from the post cover, the LCP image.
+const displayPreload =
+	canonical === Astro.site?.href ? [{ style: 'normal' }, { style: 'italic' }] : [{ style: 'normal' }];
+// Forwarding an empty slot would suppress the default ClosingCtaBlock.
+const hasClose = Astro.slots.has('close');
 ---
 
-<html lang="en-GB">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <title>{title}</title>
-    <link rel="canonical" href={canonical} />
-  </head>
-  <body>
-    <header>
-      <nav aria-label="Main">
-        <a href="/">Nigel Bass</a>
-        <a href="/services">Services</a>
-        <a href="/blog">Blog</a>
-        <a href="/contact">Contact</a>
-      </nav>
-    </header>
-    <main>
-      <slot />
-    </main>
-    <footer>
-      <p>Nigel Bass Plumbing &amp; Heating · Enfield, London · Gas Safe registered</p>
-    </footer>
-  </body>
+<html class="pageRoot" lang="en-GB">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<Font cssVariable="--font-display" preload={displayPreload} />
+		<Font cssVariable="--font-sans" preload={[{ style: 'normal' }, { style: 'italic' }]} />
+		<meta name="description" content={description} />
+		{noindex && <meta name="robots" content="noindex" />}
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		{/* The 404 page answers at any missing address, so it names none. */}
+		{!noindex && <link rel="canonical" href={canonical} />}
+		<meta property="og:site_name" content="Nigel Bass Plumbing & Heating" />
+		<meta property="og:type" content={shareType} />
+		{!noindex && <meta property="og:url" content={canonical} />}
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		{
+			shareImage && (
+				<>
+					<meta property="og:image" content={shareImage.url} />
+					<meta property="og:image:width" content={String(shareImage.width)} />
+					<meta property="og:image:height" content={String(shareImage.height)} />
+				</>
+			)
+		}
+		<meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
+		{viewTransitions && <ClientRouter />}
+	</head>
+	<body class="page">
+		{/* Runs before the page below is parsed, so elements that will reveal never paint first. It reruns on client-side visits, whose swap resets the root's classes. */}
+		<script is:inline data-astro-rerun>
+			document.documentElement.classList.add('-reveals');
+		</script>
+		<Header />
+		<slot />
+		{hasClose ? <slot name="close" /> : <ClosingCtaBlock />}
+		<Footer />
+		<BackToTop />
+	</body>
 </html>
+
+<script>
+	import '../scripts/reveal';
+
+	// A section link scrolls only when its target is already on this page.
+	// Capture runs before the client router, which would otherwise follow the hash.
+	let frame = 0;
+
+	document.addEventListener(
+		'click',
+		(event) => {
+			if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+				return;
+			const source = event.target;
+			if (!(source instanceof Element)) return;
+			const link = source.closest('a');
+			if (!(link instanceof HTMLAnchorElement) || (link.target && link.target !== '_self')) return;
+
+			const url = new URL(link.href, location.href);
+			if (url.origin !== location.origin || url.pathname !== location.pathname) return;
+			const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+			if (!target) return;
+
+			event.preventDefault();
+			history.pushState(null, '', url.hash);
+
+			const top =
+				window.scrollY +
+				target.getBoundingClientRect().top -
+				(Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+			cancelAnimationFrame(frame);
+			if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				window.scrollTo(0, top);
+				return;
+			}
+
+			const start = window.scrollY;
+			const distance = top - start;
+			const duration = Math.min(700, 240 + Math.abs(distance) * 0.06);
+			const began = performance.now();
+			const step = (now: number) => {
+				const t = Math.min(1, (now - began) / duration);
+				window.scrollTo(0, start + distance * (1 - (1 - t) ** 3));
+				if (t < 1) frame = requestAnimationFrame(step);
+			};
+			frame = requestAnimationFrame(step);
+		},
+		true,
+	);
+</script>

@@ -1,8 +1,201 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Button from '../components/Button.astro';
+import ClosingCtaBlock from '../components/ClosingCtaBlock.astro';
+import Questions from '../components/home/Questions.astro';
+import Layout from '../layouts/Layout.astro';
+
+const jobTypes = [
+	'Leak or burst pipe',
+	'Boiler or heating',
+	'Bathroom or kitchen',
+	'Renovation',
+	'Office or commercial',
+	'Something else',
+];
 ---
 
-<Layout title="Contact • Nigel Bass Plumbing & Heating">
-  <h1>Contact</h1>
-  <p>Contact form coming next. Phone and email to be added.</p>
+<Layout
+	title="Contact • Nigel Bass Plumbing & Heating"
+	description="Tell me what’s going on with your plumbing or heating and I’ll get back to you. Based in Enfield, covering all of London."
+>
+	<main class="contactPage">
+		<section class="contactHero">
+			<h1 class="contactHero__title typeTitle">
+				Tell me what needs <span class="contactHero__accent">fixing</span>
+			</h1>
+			<p class="contactHero__invitation typeLead">
+				Leak, boiler, radiators or a bigger project? Send me a message with what’s going on and
+				where you are, and I’ll get back to you. Domestic callouts are £100.
+			</p>
+		</section>
+
+		<section id="send-a-message" class="message" aria-label="Send a message">
+			{/* shortcut: posts to /api/contact, which the contact form Worker will add (Turnstile, rate limit, Resend). */}
+			<form class="message__form" method="post" action="/api/contact">
+				<div class="message__content">
+					<label class="message__field typeUi">
+						<span>Name</span>
+						<input class="message__control typeSmall" type="text" name="name" autocomplete="name" maxlength="100" required />
+					</label>
+					<label class="message__field typeUi">
+						<span>Email</span>
+						<input class="message__control typeSmall" type="email" name="email" autocomplete="email" placeholder="name@email.com" required />
+					</label>
+					<label class="message__field typeUi">
+						<span>Phone (optional)</span>
+						<input class="message__control typeSmall" type="tel" name="phone" autocomplete="tel" maxlength="30" />
+					</label>
+					<label class="message__field typeUi">
+						<span>What’s the job?</span>
+						<select class="message__control -select typeSmall" name="jobType" required>
+							<option value="" disabled selected>Select…</option>
+							{jobTypes.map((type) => <option value={type}>{type}</option>)}
+						</select>
+					</label>
+					<label class="message__field typeUi">
+						<span>Message</span>
+						<textarea
+							class="message__control -message typeSmall"
+							name="message"
+							placeholder="What’s going on, and whereabouts in London?"
+							maxlength="5000"
+							required></textarea>
+					</label>
+					<Button>Send message</Button>
+				</div>
+			</form>
+		</section>
+
+		<Questions />
+	</main>
+	<ClosingCtaBlock slot="close" href="#send-a-message" label="Send a message" />
 </Layout>
+
+<style>
+	.contactPage {
+		display: flex;
+		flex-direction: column;
+		gap: 80px;
+		padding: 60px 0 80px;
+	}
+
+	.contactHero,
+	.message {
+		width: calc(100% - 44px);
+		max-width: 940px;
+		margin: 0 auto;
+	}
+
+	.contactHero {
+		display: flex;
+		flex-direction: column;
+		gap: 26px;
+		color: var(--color-ink);
+	}
+
+	.contactHero__title {
+		max-width: 620px;
+		color: var(--color-navy);
+	}
+
+	.contactHero__accent {
+		color: var(--color-blue);
+	}
+
+	.contactHero__invitation {
+		max-width: 640px;
+	}
+
+	.message {
+		scroll-margin-top: var(--header-offset);
+	}
+
+	@media (min-width: 810px) {
+		.contactPage {
+			gap: 100px;
+			padding: 90px 0 100px;
+		}
+	}
+
+.message__form,
+.message__content,
+.message__field {
+  display: flex;
+  flex-direction: column;
+}
+
+.message__form {
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: var(--color-white);
+}
+
+.message__content {
+  gap: 20px;
+  padding: 24px;
+}
+
+.message__field {
+  gap: 10px;
+  color: var(--color-ink);
+}
+
+.message__control {
+  width: 100%;
+  height: 52px;
+  padding: 12px 20px;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.message__control:hover {
+  border-color: var(--color-silver);
+}
+
+.message__control:focus-visible {
+  border-color: var(--color-blue);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-blue) 18%, transparent);
+}
+
+.message__control::placeholder,
+.message__control.-select:invalid {
+  color: var(--color-ash);
+}
+
+.message__control.-select option {
+  color: var(--color-ink);
+}
+
+.message__control.-select {
+  appearance: none;
+  padding-right: 48px;
+  background: var(--color-white)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23171717' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")
+    no-repeat right 20px center;
+}
+
+.message__control.-message {
+  height: 140px;
+  padding-top: 14px;
+  resize: vertical;
+}
+
+@media (min-width: 810px) {
+  .message__content {
+    padding: 36px 36px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message__control {
+    transition: none;
+  }
+}
+</style>

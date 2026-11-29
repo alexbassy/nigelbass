@@ -1,8 +1,45 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Button from '../components/Button.astro';
+import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Page not found • Nigel Bass Plumbing & Heating">
-  <h1>Page not found</h1>
-  <p><a href="/">Back to the homepage</a></p>
+<Layout title="Page not found • Nigel Bass Plumbing & Heating" noindex>
+	<main class="notFound">
+		<h1 class="notFound__title typeTitle">Looks like this page has sprung a leak…</h1>
+		<p class="notFound__body typeLead">
+			The page you’re looking for isn’t here. Head back to the homepage to find what you need.
+		</p>
+		<Button href="/">Go to homepage</Button>
+	</main>
+	{/* An empty close slot leaves out the closing call to action. */}
+	<Fragment slot="close" />
 </Layout>
+
+<style>
+	.notFound {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 26px;
+		width: calc(100% - 44px);
+		max-width: 940px;
+		margin: 0 auto;
+		padding: 60px 0 100px;
+		color: var(--color-ink);
+	}
+
+	.notFound__title {
+		max-width: 620px;
+		color: var(--color-navy);
+	}
+
+	.notFound__body {
+		max-width: 640px;
+	}
+
+	@media (min-width: 810px) {
+		.notFound {
+			padding: 90px 0 140px;
+		}
+	}
+</style>

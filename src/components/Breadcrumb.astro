@@ -1,0 +1,85 @@
+---
+// Where a page sits on the site, as a trail of links, and as BreadcrumbList structured
+// data for search engines. The page itself is only in the structured data: its title
+// is already the page heading, and a post title is too long for the trail.
+import StructuredData from './StructuredData.astro';
+
+interface Crumb {
+	name: string;
+	href: string;
+}
+
+interface Props {
+	/** From the home page down to the page above this one. */
+	trail: Crumb[];
+	/** This page. */
+	current: Crumb;
+}
+
+const { trail, current } = Astro.props;
+const structuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [...trail, current].map((crumb, index) => ({
+		'@type': 'ListItem',
+		position: index + 1,
+		name: crumb.name,
+		item: new URL(crumb.href, Astro.site).href,
+	})),
+};
+---
+
+<nav class="breadcrumb typeCaption" aria-label="Breadcrumb">
+	<ol class="breadcrumb__trail">
+		{
+			trail.map((crumb, index) => (
+				<li class="breadcrumb__crumb">
+					{index > 0 && (
+						<span class="breadcrumb__separator" aria-hidden="true">
+							›
+						</span>
+					)}
+					<a class="breadcrumb__link" href={crumb.href}>
+						{crumb.name}
+					</a>
+				</li>
+			))
+		}
+	</ol>
+</nav>
+<StructuredData data={structuredData} />
+
+<style>
+	/* The trail is short, so it keeps its full width beside other things in a row. */
+	.breadcrumb {
+		flex-shrink: 0;
+	}
+
+	.breadcrumb__trail {
+		display: flex;
+		white-space: nowrap;
+		gap: 8px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.breadcrumb__crumb {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+	}
+
+	.breadcrumb__link {
+		color: var(--color-blue);
+		text-decoration: none;
+	}
+
+	.breadcrumb__link:hover {
+		text-decoration: underline;
+	}
+
+	.breadcrumb__separator {
+		color: var(--color-slate);
+	}
+</style>

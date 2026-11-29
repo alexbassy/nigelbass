@@ -1,0 +1,62 @@
+---
+import { publishedPosts } from '../../lib/posts';
+import Button from '../Button.astro';
+import PostCards from '../PostCards.astro';
+
+const newest = (await publishedPosts()).slice(0, 6);
+---
+
+{newest.length > 0 && (
+<section id="blog" class="blog">
+	<div class="blog__intro" data-js-reveal>
+		<h2 class="typeDisplay">From the blog</h2>
+		<p class="blog__lead typeLead">
+			Plain-English advice on keeping your plumbing and heating in good shape.
+		</p>
+	</div>
+	<PostCards posts={newest} headingLevel={3} reveal />
+	<Button href="/blog" reveal>Read All Posts</Button>
+</section>
+)}
+
+<style>
+	.blog {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 20px;
+		width: 100%;
+		max-width: 900px;
+		margin: 0 auto;
+		padding: 0 10px;
+		scroll-margin-top: var(--header-offset);
+	}
+
+	.blog__intro {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: 0 30px;
+		text-align: center;
+	}
+
+	.blog__lead {
+		color: var(--color-blue);
+	}
+
+	@media (min-width: 810px) {
+		.blog {
+			gap: 48px;
+		}
+
+		.blog__intro {
+			gap: 16px;
+		}
+	}
+
+	@media (min-width: 1200px) {
+		.blog {
+			padding: 0;
+		}
+	}
+</style>

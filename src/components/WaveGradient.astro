@@ -1,0 +1,85 @@
+---
+// A full-bleed WebGL wave. The script mounts every canvas on the page, so the hero and the
+// footer share one renderer. A slot sits behind the canvas as a stand-in; once the shader
+// has drawn, the canvas eases in over that stand-in.
+interface Props {
+	class?: string;
+	flip?: boolean;
+	colors?: string;
+	amplitude?: number;
+	blend?: number;
+	softness?: number;
+	frequency?: number;
+}
+
+const {
+	class: className,
+	flip,
+	colors,
+	amplitude,
+	blend,
+	softness,
+	frequency,
+} = Astro.props;
+
+const plated = Astro.slots.has('default');
+---
+
+<div class:list={['wave', className, { '-plated': plated }]}>
+	{
+		plated && (
+			<div class="wave__plate">
+				<slot />
+			</div>
+		)
+	}
+	<canvas
+		class="wave__canvas"
+		data-js-wave-gradient
+		data-wave-flip={flip ? '' : undefined}
+		data-wave-colors={colors}
+		data-wave-amplitude={amplitude}
+		data-wave-blend={blend}
+		data-wave-softness={softness}
+		data-wave-frequency={frequency}
+		aria-hidden="true"></canvas>
+</div>
+
+<script>
+	import { mountWaveGradients } from '../scripts/wave-gradient';
+
+	mountWaveGradients();
+	// Client-side package navigations swap in a new canvas without running this script again.
+	document.addEventListener('astro:page-load', mountWaveGradients);
+</script>
+
+<style>
+	.wave__plate,
+	.wave__canvas {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+	}
+
+	.wave__canvas {
+		display: block;
+		min-width: 0;
+		min-height: 0;
+	}
+
+	.wave.-plated .wave__canvas {
+		opacity: 0;
+		transition: opacity 1.4s ease;
+	}
+
+	.wave.-plated.is-ready .wave__canvas {
+		opacity: 1;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.wave.-plated .wave__canvas {
+			transition: none;
+		}
+	}
+</style>

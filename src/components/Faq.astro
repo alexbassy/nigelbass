@@ -1,0 +1,221 @@
+---
+import type { FaqItem } from '../data/faq';
+
+// The server renders every answer open, so the FAQ reads in full without JavaScript.
+// A script then collapses every question until it is opened.
+interface Props {
+	items: readonly FaqItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="faqList" data-js-faq>
+	{
+		items.map((item, index) => (
+			<div class="faqList__item -open" data-js-faq-item>
+				<h3 class="faqList__heading">
+					<button
+						id={`faq-question-${index}`}
+						class="faqList__question typeUi"
+						data-js-faq-question
+						type="button"
+						aria-expanded="true"
+						aria-controls={`faq-answer-${index}`}
+					>
+						<span class="faqList__questionText">{item.question}</span>
+						<svg
+							class="faqList__chevron"
+							viewBox="0 0 24 24"
+							fill="none"
+							aria-hidden="true"
+						>
+							<polyline
+								points="6 9 12 15 18 9"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+							/>
+						</svg>
+					</button>
+				</h3>
+				<div class="faqList__panel">
+					<div class="faqList__clip">
+						<section
+							id={`faq-answer-${index}`}
+							class="faqList__answer typeBody"
+							aria-labelledby={`faq-question-${index}`}
+						>
+							{item.answer}
+						</section>
+					</div>
+				</div>
+			</div>
+		))
+	}
+</div>
+
+<script>
+	// The whole card toggles. The question button is the keyboard control, and its click
+	// bubbles here too. A click that ends a text selection in the answer leaves the card open.
+	function start(list: HTMLElement) {
+		for (const item of list.querySelectorAll<HTMLElement>('[data-js-faq-item]')) {
+			item.classList.remove('-open');
+			item
+				.querySelector('[data-js-faq-question]')
+				?.setAttribute('aria-expanded', 'false');
+		}
+
+		list.addEventListener('click', (event) => {
+			if (window.getSelection()?.toString()) return;
+			const item = (event.target as Element | null)?.closest('[data-js-faq-item]');
+			if (!(item instanceof HTMLElement) || !list.contains(item)) return;
+			// Transitions start with the first toggle, so the collapse above doesn't animate.
+			list.classList.add('-animated');
+			const open = item.classList.toggle('-open');
+			item
+				.querySelector('[data-js-faq-question]')
+				?.setAttribute('aria-expanded', String(open));
+		});
+	}
+
+	const startLists = () => {
+		for (const list of document.querySelectorAll<HTMLElement>(
+			'[data-js-faq]:not([data-js-faq-ready])',
+		)) {
+			list.setAttribute('data-js-faq-ready', '');
+			start(list);
+		}
+	};
+
+	startLists();
+	// Client-side navigations swap in a new list, rendered open, without running this script again.
+	document.addEventListener('astro:page-load', startLists);
+</script>
+
+<style>
+	.faqList {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+
+	/* The box's padding sits on the question button and the answer, so the whole card is the tap target. */
+	.faqList__item {
+		display: flex;
+		flex-direction: column;
+		border-radius: 12px;
+		background: var(--color-white);
+		box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.02);
+		color: var(--color-ink);
+		cursor: pointer;
+	}
+
+	.faqList__item.-open {
+		background: var(--color-navy);
+		color: var(--color-white);
+	}
+
+	/* Keyboard focus rings the whole card, open or closed, rather than the button inside it.
+	   Browsers without :has() keep the button's own ring. */
+	@supports selector(:has(*)) {
+		.faqList__item:has(.faqList__question:focus-visible) {
+			outline: 2px solid var(--color-blue);
+			outline-offset: 3px;
+		}
+
+		.faqList__question:focus-visible {
+			outline: none;
+		}
+	}
+
+	.faqList__heading {
+		margin: 0;
+	}
+
+	.faqList__question {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		width: 100%;
+		padding: 25px;
+		border: 0;
+		background: none;
+		color: inherit;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.faqList__item.-open .faqList__question {
+		padding-bottom: 12px;
+	}
+
+	.faqList__questionText {
+		flex: 1;
+	}
+
+	.faqList__chevron {
+		display: block;
+		flex: none;
+		width: 24px;
+		height: 24px;
+	}
+
+	.faqList__item.-open .faqList__chevron {
+		transform: rotate(180deg);
+	}
+
+	/* The panel's single grid row grows from 0fr to 1fr, which lets the answer's height animate.
+	   A collapsed answer is invisible, so screen readers skip it. */
+	.faqList__panel {
+		display: grid;
+		grid-template-rows: 0fr;
+		visibility: hidden;
+	}
+
+	.faqList__item.-open .faqList__panel {
+		grid-template-rows: 1fr;
+		visibility: visible;
+	}
+
+	.faqList__clip {
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	.faqList__answer {
+		padding: 0 25px 25px;
+		color: inherit;
+	}
+
+	/* Visibility changes at the end of a collapse, so the answer stays shown while it closes. */
+	.faqList.-animated .faqList__item {
+		transition:
+			background-color 0.3s ease,
+			color 0.3s ease;
+	}
+
+	.faqList.-animated .faqList__question {
+		transition: padding 0.3s ease;
+	}
+
+	.faqList.-animated .faqList__chevron {
+		transition: transform 0.3s ease;
+	}
+
+	.faqList.-animated .faqList__panel {
+		transition:
+			grid-template-rows 0.3s ease,
+			visibility 0.3s;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.faqList.-animated .faqList__item,
+		.faqList.-animated .faqList__question,
+		.faqList.-animated .faqList__chevron,
+		.faqList.-animated .faqList__panel {
+			transition: none;
+		}
+	}
+</style>

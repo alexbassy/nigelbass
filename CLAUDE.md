@@ -15,7 +15,8 @@ Marketing site for Nigel Bass, a plumbing and heating engineer.
 
 - **Home:** who Nigel is, experience, area covered, callout charge, call to action.
 - **Services:** one page per service (e.g. boiler repair/servicing, central heating, leaks and burst pipes, bathrooms, renovations, commercial). Exact list to be agreed with Nigel.
-- **Blog:** articles section. Content not decided yet, so start with Astro content collections (Markdown in the repo) rather than a CMS.
+- **Blog:** Laura writes the posts as Markdown in `src/content/blog/` (no CMS, no login). Frontmatter: `title`, `description`, `pubDate`, `author`, optional `cover` (image next to the post), `coverAlt`, `coverCredit`, `draft`. Drafts show in `pnpm dev` only.
+- **Design:** copied from `../atlantic-editorial` (fonts, colours, components, home sections), minus its Packages/plans, Coaching and testimonials. Hero facts, FAQ and bio are draft copy in `src/data/` and `src/components/home/About.astro`, to check with Nigel.
 - **Contact:** contact form, plus phone and email.
 - **Photos:** Unsplash, credited where the licence asks for it. Replace with Nigel's own job photos when available.
 - **No tracking or analytics** for now, so no consent banner is needed.

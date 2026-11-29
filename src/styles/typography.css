@@ -1,0 +1,306 @@
+/* Shared text styles. Color stays with the component, except where the role always uses one color. */
+
+.page {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.typeNav {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+  color: var(--color-blue);
+  text-decoration: none;
+}
+
+.typeDisplay {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 38px;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  color: var(--color-navy);
+}
+
+.typeTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 50px;
+  line-height: 1.4;
+  letter-spacing: -2px;
+}
+
+.typeHeadline {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 1.15;
+  letter-spacing: -1.5px;
+}
+
+.typeHeading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.typePostSubhead {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 36px;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.typeTease {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.typePackage {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.4;
+  letter-spacing: -1px;
+}
+
+.typeFigure {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.typeQuestion {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.25;
+}
+
+.typeNumeral {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.typeSubhead {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.35;
+}
+
+.typeCardHeading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 25px;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+}
+
+.typePostTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.45;
+  letter-spacing: -0.5px;
+}
+
+.typeName {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.typeCardTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.typeLead {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+}
+
+.typeBody,
+.typeStrong {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.55;
+  letter-spacing: -0.02em;
+}
+
+.typeBody {
+  font-weight: 400;
+}
+
+.typeStrong {
+  font-weight: 700;
+}
+
+.typeUi {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.05px;
+}
+
+.typeQuote {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--color-slate);
+}
+
+.typeSmall {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.typeCaption {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.typeFine {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+@media (max-width: 1199.98px) {
+  .page,
+  .typeBody,
+  .typeStrong,
+  .typeUi {
+    font-size: 16px;
+  }
+
+  .typeLead {
+    font-size: 18px;
+  }
+
+  .typeTease {
+    font-size: 22px;
+  }
+
+  .typePackage {
+    font-size: 18px;
+  }
+
+  .typeTitle {
+    font-size: 48px;
+  }
+
+  .typePostSubhead {
+    font-size: 28px;
+  }
+
+  .typePostTitle {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 809.98px) {
+  .typeDisplay {
+    font-size: 26px;
+  }
+
+  .typePostTitle {
+    font-size: 18px;
+  }
+
+  .typeCardTitle {
+    font-size: 18px;
+  }
+
+  .typePackage {
+    font-size: 26px;
+  }
+
+  .typeTitle {
+    font-size: 32px;
+    line-height: 1.3;
+  }
+
+  .typeTease {
+    font-size: 24px;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+  }
+
+  .typeHeadline {
+    font-size: 38px;
+  }
+
+  .typeSubhead {
+    font-size: 16px;
+  }
+
+  .typeHeading {
+    font-size: 28px;
+  }
+
+  .typeQuestion {
+    font-size: 22px;
+  }
+
+  .typeNumeral {
+    font-size: 22px;
+  }
+
+  .typeName,
+  .typeFigure {
+    font-size: 18px;
+  }
+}

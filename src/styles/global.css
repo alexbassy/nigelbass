@@ -1,9 +1,199 @@
 :root {
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  --color-canvas: #fcfcfc;
+  --color-white: #fff;
+  --color-ink: #171717;
+  --color-blue: #3059b2;
+  --color-navy: #344974;
+  --color-deep: #06264c;
+  --color-line: #e6e6e6;
+  --color-line-soft: color-mix(in srgb, var(--color-line) 75%, white);
+  --color-blue-soft: color-mix(
+    in srgb,
+    var(--color-blue) 90%,
+    var(--color-canvas)
+  );
+  --color-canvas-soft: color-mix(in srgb, var(--color-canvas) 85%, transparent);
+  --color-charcoal: #212121;
+  --color-alert: #ff3b30;
+  --color-mist: #f2f6ff;
+  --color-periwinkle: #afc4ea;
+  --color-powder: #b7c9ef;
+  --color-slate: #3d537b;
+  --color-star: #f5b82e;
+  --color-silver: #d9d9d9;
+  --color-ash: #999;
+  --color-fog: #ddd;
+  --header-offset: 96px;
+  --page-width: 1200px;
+  --page-gutter: 40px;
 }
-body {
-  margin: 0 auto;
-  max-width: 60rem;
-  padding: 1rem;
+
+.pageRoot,
+.page {
+  margin: 0;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.page {
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  /* Bodoni Moda’s optical-size axis thins the hairlines as type gets larger. The static files were cut at the default size, so keep that cut at every heading size. */
+  font-optical-sizing: none;
+  /* Chrome skips standard ligatures whenever letter-spacing is not zero, and the display styles are tracked tight. Setting liga here is what lets ffi actually substitute. */
+  font-feature-settings: "liga" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page,
+.page * {
+  box-sizing: border-box;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 8px 8px 22px;
+  border: 0;
+  border-radius: 40px;
+  font: inherit;
+  text-decoration: none;
+  color: var(--color-white);
+  cursor: pointer;
+  width: fit-content;
+  transition: background-color 150ms ease;
+}
+
+/* The scale eases in on press and snaps back on release. */
+.button:active:not(:disabled) {
+  transform: scale(0.98);
+  transition:
+    background-color 150ms ease,
+    transform 100ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* A revealed element starts a little low, out of focus, and clear, then settles like a critically damped spring: quick to start, long and quiet to finish, no overshoot. Individual translate, not transform, so an element's own transforms still apply. The homepage marks the root with -reveals before anything paints, so nothing shows and then vanishes. The script moves data-js-reveal from empty through waiting and shown to settled (ADR-0009). */
+.pageRoot.-reveals
+[data-js-reveal]:not([data-js-reveal="shown"], [data-js-reveal="settled"]) {
+  opacity: 0;
+  translate: 0 28px;
+  filter: blur(4px);
+}
+
+/* If the reveal script never runs, the page shows itself anyway. */
+.pageRoot.-reveals:not(.-revealReady) [data-js-reveal] {
+  animation: reveal-failsafe 0s linear 3s forwards;
+}
+
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+}
+
+[data-js-reveal="shown"] {
+  --reveal-ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  transition:
+    opacity 900ms var(--reveal-ease) var(--reveal-delay, 0ms),
+    translate 1200ms var(--reveal-ease) var(--reveal-delay, 0ms),
+    filter 700ms var(--reveal-ease) var(--reveal-delay, 0ms);
+}
+
+/* Without motion the element only fades in where it stands. */
+@media (prefers-reduced-motion: reduce) {
+  .pageRoot.-reveals
+    [data-js-reveal]:not([data-js-reveal="shown"], [data-js-reveal="settled"]) {
+    translate: none;
+    filter: none;
+  }
+
+  [data-js-reveal="shown"] {
+    transition: opacity 400ms ease var(--reveal-delay, 0ms);
+  }
+}
+
+/* Paper has no scrolling, so everything prints. */
+@media print {
+  .pageRoot.-reveals
+    [data-js-reveal]:not([data-js-reveal="shown"], [data-js-reveal="settled"]) {
+    opacity: 1;
+    translate: none;
+    filter: none;
+  }
+}
+
+.button__label {
+  display: block;
+}
+
+.button__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 40px;
+  flex: none;
+}
+
+.button__arrow {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.button.-small {
+  padding: 6px 6px 6px 22px;
+}
+
+.button.-small .button__icon {
+  width: 34px;
+  height: 34px;
+}
+
+.button.-dark {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+.button.-dark:hover:not(:disabled) {
+  background: var(--color-blue);
+}
+
+.button.-dark:active:not(:disabled) {
+  background: var(--color-deep);
+}
+
+.button.-dark .button__icon {
+  background: var(--color-white);
+  color: var(--color-ink);
+}
+
+.button.-light {
+  background: var(--color-white);
+  color: var(--color-blue);
+}
+
+.button.-light:hover:not(:disabled) {
+  background: var(--color-mist);
+}
+
+.button.-light:active:not(:disabled) {
+  background: var(--color-powder);
+}
+
+.button.-light .button__icon {
+  background: var(--color-blue);
+  color: var(--color-white);
 }

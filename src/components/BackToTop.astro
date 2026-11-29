@@ -1,0 +1,153 @@
+---
+// A round button in the bottom-right corner that scrolls back to the top. It
+// shows once the page is scrolled a full screen down, only on screens wide
+// enough to spare the corner, and rises above the consent banner while that
+// is open. Persisted so a `ClientRouter` navigation keeps it in place.
+---
+
+<button
+	class="backToTop"
+	type="button"
+	aria-label="Back to top"
+	data-js-back-to-top
+	transition:persist="back-to-top"
+>
+	<svg class="backToTop__arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+		<path
+			d="M8 13V3M4 7l4-4 4 4"
+			stroke="currentColor"
+			stroke-width="1.6"
+			stroke-linecap="round"
+			stroke-linejoin="round"></path>
+	</svg>
+</button>
+
+<style>
+	.backToTop {
+		/* Matches the consent banner, so the two move together. */
+		--backToTop-ease: cubic-bezier(0.32, 0.72, 0, 1);
+
+		position: fixed;
+		right: 24px;
+		/* The script sets the lift to the banner's height while it is open. */
+		bottom: calc(24px + var(--backToTop-lift, 0px));
+		z-index: 90;
+		display: none;
+		place-items: center;
+		width: 48px;
+		height: 48px;
+		padding: 0;
+		border: 0;
+		border-radius: 50%;
+		background: var(--color-blue);
+		color: var(--color-white);
+		box-shadow:
+			0 1px 2px rgb(6 38 76 / 0.12),
+			0 6px 18px rgb(6 38 76 / 0.18);
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+		opacity: 0;
+		visibility: hidden;
+		translate: 0 12px;
+		transition:
+			opacity 240ms var(--backToTop-ease),
+			translate 360ms var(--backToTop-ease),
+			visibility 360ms,
+			bottom 460ms var(--backToTop-ease),
+			background-color 150ms ease;
+	}
+
+	@media (min-width: 810px) {
+		.backToTop {
+			display: grid;
+		}
+	}
+
+	.backToTop.-shown {
+		opacity: 1;
+		visibility: visible;
+		translate: none;
+	}
+
+	.backToTop:hover {
+		background: var(--color-navy);
+	}
+
+	/* The press shows the moment it lands, and eases off on release. */
+	.backToTop:active {
+		scale: 0.94;
+		transition:
+			bottom 460ms var(--backToTop-ease),
+			scale 100ms ease-out;
+	}
+
+	.backToTop:focus-visible {
+		outline: 2px solid var(--color-blue);
+		outline-offset: 3px;
+	}
+
+	.backToTop__arrow {
+		width: 18px;
+		height: 18px;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.backToTop {
+			translate: none;
+			transition:
+				opacity 200ms ease,
+				visibility 200ms,
+				background-color 150ms ease;
+		}
+
+		.backToTop:active {
+			scale: none;
+		}
+	}
+</style>
+
+<script>
+	// The button and the banner are both persisted, so the elements found here
+	// stay the ones on screen across `ClientRouter` navigations.
+	const button = document.querySelector<HTMLElement>('[data-js-back-to-top]');
+	const banner = document.querySelector<HTMLElement>('[data-js-consent]');
+
+	if (button) {
+		// Shows once the first screen is entirely scrolled past.
+		const update = () => {
+			button.classList.toggle('-shown', window.scrollY > window.innerHeight);
+		};
+
+		// Rises as soon as the banner opens and drops as soon as it starts to
+		// leave, rather than waiting for its exit to finish.
+		const clearBanner = () => {
+			const lift = banner && !banner.hidden ? banner.offsetHeight : 0;
+			button.style.setProperty('--backToTop-lift', `${lift}px`);
+		};
+
+		button.addEventListener('click', (event) => {
+			const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+			window.scrollTo({ top: 0, behavior: still ? 'instant' : 'smooth' });
+
+			// From the keyboard, the next Tab starts at the top of the page
+			// instead of after the button, which is now hiding.
+			if (event.detail === 0) {
+				const body = document.body;
+				body.tabIndex = -1;
+				body.focus({ preventScroll: true });
+				body.addEventListener('blur', () => body.removeAttribute('tabindex'), { once: true });
+			}
+		});
+
+		window.addEventListener('scroll', update, { passive: true });
+		window.addEventListener('resize', update, { passive: true });
+		document.addEventListener('astro:page-load', update);
+		update();
+
+		if (banner) {
+			new MutationObserver(clearBanner).observe(banner, { attributeFilter: ['hidden'] });
+			new ResizeObserver(clearBanner).observe(banner);
+			clearBanner();
+		}
+	}
+</script>
