@@ -1,0 +1,5 @@
+# Copy to .dev.vars for `pnpm preview`. These are Cloudflare's Turnstile test keys:
+# the widget always passes and the secret always accepts it.
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA
+# Optional. Without it, the local server logs messages instead of sending them.
+# RESEND_API_KEY=re_...

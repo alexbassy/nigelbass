@@ -2,12 +2,30 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nigelbass",
   "compatibility_date": "2026-11-01",
-  // Static site only for now. The contact form Worker adds "main" later.
+  // The contact form endpoint (worker/index.ts). Only /api/* runs the Worker;
+  // every page is a static file from dist/, served without it.
+  "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist",
     "html_handling": "drop-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
   },
   // On until the domain is set up as a custom_domain route.
-  "workers_dev": true
+  "workers_dev": true,
+  // shortcut: placeholder addresses until Nigel's email and the domain exist.
+  // EMAIL_FROM must be on a domain verified in Resend.
+  "vars": {
+    "EMAIL_FROM": "website@mail.nigelbass.co.uk",
+    "EMAIL_TO": "nigel@nigelbass.co.uk"
+  },
+  // Two messages a minute per visitor address.
+  "ratelimits": [
+    {
+      "name": "CONTACT_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 2, "period": 60 }
+    }
+  ],
+  "observability": { "enabled": true }
 }

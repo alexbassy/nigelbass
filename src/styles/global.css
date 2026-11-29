@@ -68,6 +68,12 @@
   background: var(--color-blue);
 }
 
+/* A form's button while it sends. */
+.button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
 .button.-small {
   padding: 10px 22px;
 }
