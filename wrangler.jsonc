@@ -13,11 +13,12 @@
   },
   // On until the domain is set up as a custom_domain route.
   "workers_dev": true,
-  // EMAIL_FROM must be on a domain verified in Resend (mail.nigelbassplumbing.co.uk).
-  // shortcut: EMAIL_TO is a placeholder until Nigel confirms his address.
+  // Sent through the Resend account that already verifies mail.atlanticeditorial.com
+  // (Resend's free plan has one domain). Only Nigel ever receives these, and his
+  // replies go from his own address, so the sending domain is never seen by customers.
   "vars": {
-    "EMAIL_FROM": "website@mail.nigelbassplumbing.co.uk",
-    "EMAIL_TO": "nigel@nigelbassplumbing.co.uk"
+    "EMAIL_FROM": "nigelbassplumbing@mail.atlanticeditorial.com",
+    "EMAIL_TO": "nigel.plumber.bass@gmail.com"
   },
   // Two messages a minute per visitor address.
   "ratelimits": [
