@@ -4,7 +4,7 @@
 export const services = [
   {
     title: "Emergency plumbing",
-    body: "Leaks, burst pipes and blocked drains across London. £100 callout.",
+    body: "Leaks, burst pipes and blocked drains across London.",
   },
   {
     title: "Boilers and central heating",
