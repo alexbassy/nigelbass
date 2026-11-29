@@ -2,8 +2,11 @@
 import Button from '../components/Button.astro';
 import Questions from '../components/home/Questions.astro';
 import Layout from '../layouts/Layout.astro';
-import { turnstileSiteKey } from '../lib/site';
 import { jobTypes } from '../shared/contact';
+
+// Turnstile won't run a real key on localhost, so local builds set Cloudflare's
+// always-pass test key in .env (see .env.example). Production uses the real one.
+const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAAGYjyE-hUJGkqyPq';
 ---
 
 <Layout

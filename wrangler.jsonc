@@ -13,11 +13,11 @@
   },
   // On until the domain is set up as a custom_domain route.
   "workers_dev": true,
-  // shortcut: placeholder addresses until Nigel's email and the domain exist.
-  // EMAIL_FROM must be on a domain verified in Resend.
+  // EMAIL_FROM must be on a domain verified in Resend (mail.nigelbassplumbing.co.uk).
+  // shortcut: EMAIL_TO is a placeholder until Nigel confirms his address.
   "vars": {
-    "EMAIL_FROM": "website@mail.nigelbass.co.uk",
-    "EMAIL_TO": "nigel@nigelbass.co.uk"
+    "EMAIL_FROM": "website@mail.nigelbassplumbing.co.uk",
+    "EMAIL_TO": "nigel@nigelbassplumbing.co.uk"
   },
   // Two messages a minute per visitor address.
   "ratelimits": [

@@ -32,7 +32,7 @@ Copy the setup from `../atlantic-editorial` unless there's a reason not to, minu
 - **Biome** for formatting and linting, run with `pnpm exec biome check --write`. Husky + lint-staged pre-commit.
 - **Vitest** for tests, `astro check` for types.
 - **Cloudflare Workers** (free plan): `wrangler.jsonc` serves `dist/` as static assets. A small Worker (`main`) will be added for the contact form. `pnpm preview` builds and serves through Wrangler on port 8787.
-- **Contact form** (`worker/index.ts`, ported from atlantic-editorial): `POST /api/contact` → origin and size checks → rate limiter (2/min per IP) → honeypot → Turnstile → validation → email via Resend. Only `/api/*` runs the Worker (`run_worker_first`); pages stay static. Job types and error messages are shared in `src/shared/contact.ts`. Secrets (`TURNSTILE_SECRET`, `RESEND_API_KEY`) are set in Cloudflare, never committed; dev values go in `.dev.vars` (copy `.dev.vars.example`, which has Turnstile's test keys). The form only works under `pnpm preview` (port 8787), not `pnpm dev`; without `RESEND_API_KEY` the local server logs the email instead of sending. Before launch: real Turnstile site key in `src/lib/site.ts`, real `EMAIL_FROM`/`EMAIL_TO` in `wrangler.jsonc`, Resend domain verified.
+- **Contact form** (`worker/index.ts`, ported from atlantic-editorial): `POST /api/contact` → origin and size checks → rate limiter (2/min per IP) → honeypot → Turnstile → validation → email via Resend. Only `/api/*` runs the Worker (`run_worker_first`); pages stay static. Job types and error messages are shared in `src/shared/contact.ts`. Secrets (`TURNSTILE_SECRET`, `RESEND_API_KEY`) are set in Cloudflare, never committed; dev values go in `.dev.vars` (copy `.dev.vars.example`, which has Turnstile's test keys). The form only works under `pnpm preview` (port 8787), not `pnpm dev`; without `RESEND_API_KEY` the local server logs the email instead of sending. The real Turnstile site key is in `src/pages/contact.astro`; local builds use the test key from `.env` (copy `.env.example`). Before launch: real `EMAIL_TO` in `wrangler.jsonc`, Resend domain verified.
 - **Deploy:** GitHub Actions on push to `main` (check, test, build, `wrangler deploy`), as in atlantic-editorial's `.github/workflows/deploy.yml`.
 
 ## Development
@@ -47,5 +47,5 @@ Copy the setup from `../atlantic-editorial` unless there's a reason not to, minu
 - Phone number, email, and domain name.
 - Final list of services.
 - Gas Safe registration number, and any trade memberships to display.
-- Domain: `src/lib/site.ts` and `wrangler.jsonc` use a placeholder until it's bought.
+- Domain is `nigelbassplumbing.co.uk` (`src/lib/site.ts`). Not yet a custom-domain route in `wrangler.jsonc`, and Nigel's inbox for `EMAIL_TO` is still a placeholder.
 - Who writes blog articles and how often.
