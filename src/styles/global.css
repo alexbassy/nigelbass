@@ -39,8 +39,6 @@
   min-height: 100vh;
   font-family: var(--font-sans);
   font-weight: 400;
-  /* Bodoni Moda’s optical-size axis thins the hairlines as type gets larger. The static files were cut at the default size, so keep that cut at every heading size. */
-  font-optical-sizing: none;
   /* Chrome skips standard ligatures whenever letter-spacing is not zero, and the display styles are tracked tight. Setting liga here is what lets ffi actually substitute. */
   font-feature-settings: "liga" 1;
   -webkit-font-smoothing: antialiased;

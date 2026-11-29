@@ -41,7 +41,7 @@ const canonical = new URL(
 	Astro.url.pathname.replace(/(\/index)?(\.html|\/)$/, '') || '/',
 	Astro.site,
 ).href;
-// Only the homepage hero sets Bodoni in italic above the fold. Elsewhere its
+// Only the homepage hero sets the serif in italic above the fold. Elsewhere its
 // preload took bandwidth from the post cover, the LCP image.
 const displayPreload =
 	canonical === Astro.site?.href ? [{ style: 'normal' }, { style: 'italic' }] : [{ style: 'normal' }];

@@ -8,26 +8,27 @@ export default defineConfig({
   // `contact.html`, not `contact/index.html`, so pages live at their no-slash address.
   build: { format: "file" },
   trailingSlash: "never",
-  // Same faces as atlantic-editorial. `block` holds text briefly rather than swapping in a fallback.
+  // `block` holds text briefly rather than swapping in a fallback.
   fonts: [
     {
-      name: "Bodoni Moda",
+      name: "Faustina",
       cssVariable: "--font-display",
       provider: fontProviders.fontsource(),
-      weights: ["400 900"],
+      weights: ["300 800"],
       styles: ["normal", "italic"],
       subsets: ["latin"],
-      fallbacks: ["Times New Roman", "serif"],
+      fallbacks: ["Georgia", "serif"],
       display: "block",
     },
     {
-      name: "Plus Jakarta Sans",
+      name: "Poppins",
       cssVariable: "--font-sans",
       provider: fontProviders.fontsource(),
-      weights: ["200 800"],
+      // Static files, not variable: only the weights the type styles use.
+      weights: [400, 500, 600, 700],
       styles: ["normal", "italic"],
       subsets: ["latin"],
-      fallbacks: ["Avenir Next", "sans-serif"],
+      fallbacks: ["Helvetica Neue", "Arial", "sans-serif"],
       display: "block",
     },
   ],

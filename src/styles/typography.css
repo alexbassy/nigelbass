@@ -10,7 +10,7 @@
   font-weight: 600;
   font-size: 16px;
   line-height: 1.4;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.01em;
   color: var(--color-blue);
   text-decoration: none;
 }
@@ -21,7 +21,7 @@
   font-weight: 700;
   font-size: 38px;
   line-height: 1.2;
-  letter-spacing: -1.5px;
+  letter-spacing: -0.01em;
   color: var(--color-navy);
 }
 
@@ -31,7 +31,7 @@
   font-weight: 700;
   font-size: 50px;
   line-height: 1.4;
-  letter-spacing: -2px;
+  letter-spacing: -0.01em;
 }
 
 .typeHeadline {
@@ -40,7 +40,7 @@
   font-weight: 700;
   font-size: 52px;
   line-height: 1.15;
-  letter-spacing: -1.5px;
+  letter-spacing: -0.01em;
 }
 
 .typeHeading {
@@ -49,7 +49,7 @@
   font-weight: 700;
   font-size: 42px;
   line-height: 1.2;
-  letter-spacing: -1.5px;
+  letter-spacing: -0.01em;
 }
 
 .typePostSubhead {
@@ -76,7 +76,7 @@
   font-weight: 700;
   font-size: 28px;
   line-height: 1.4;
-  letter-spacing: -1px;
+  letter-spacing: -0.01em;
 }
 
 .typeFigure {
@@ -119,7 +119,7 @@
   font-weight: 700;
   font-size: 25px;
   line-height: 1.2;
-  letter-spacing: -1.5px;
+  letter-spacing: -0.01em;
 }
 
 .typePostTitle {
@@ -128,7 +128,7 @@
   font-weight: 700;
   font-size: 22px;
   line-height: 1.45;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.01em;
 }
 
 .typeName {
