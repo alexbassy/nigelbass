@@ -11,8 +11,10 @@
     "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
-  // On until the domain is set up as a custom_domain route.
-  "workers_dev": true,
+  // The site answers at its own domain, a zone on this Cloudflare account. Deploys
+  // apply this, so it must match the dashboard. workers.dev stays off.
+  "routes": [{ "pattern": "nigelbassplumbing.co.uk", "custom_domain": true }],
+  "workers_dev": false,
   // Sent through the Resend account that already verifies mail.atlanticeditorial.com
   // (Resend's free plan has one domain). Only Nigel ever receives these, and his
   // replies go from his own address, so the sending domain is never seen by customers.
