@@ -32,35 +32,39 @@ const jobTypes = [
 			{/* shortcut: posts to /api/contact, which the contact form Worker will add (Turnstile, rate limit, Resend). */}
 			<form class="message__form" method="post" action="/api/contact">
 				<div class="message__content">
-					<label class="message__field typeUi">
-						<span>Name</span>
-						<input class="message__control typeSmall" type="text" name="name" autocomplete="name" maxlength="100" required />
-					</label>
-					<label class="message__field typeUi">
-						<span>Email</span>
-						<input class="message__control typeSmall" type="email" name="email" autocomplete="email" placeholder="name@email.com" required />
-					</label>
-					<label class="message__field typeUi">
-						<span>Phone (optional)</span>
-						<input class="message__control typeSmall" type="tel" name="phone" autocomplete="tel" maxlength="30" />
-					</label>
-					<label class="message__field typeUi">
-						<span>What’s the job?</span>
-						<select class="message__control -select typeSmall" name="jobType" required>
-							<option value="" disabled selected>Select…</option>
+					{/* Each label follows its control, so CSS can float it once the field has focus or a value. */}
+					<div class="message__field">
+						<input id="contact-name" class="message__control typeSmall" type="text" name="name" autocomplete="name" maxlength="100" placeholder=" " required />
+						<label class="message__label typeSmall" for="contact-name">Name</label>
+					</div>
+					<div class="message__field">
+						<input id="contact-email" class="message__control typeSmall" type="email" name="email" autocomplete="email" placeholder=" " required />
+						<label class="message__label typeSmall" for="contact-email">Email</label>
+					</div>
+					<div class="message__field">
+						<input id="contact-phone" class="message__control typeSmall" type="tel" name="phone" autocomplete="tel" maxlength="30" placeholder=" " />
+						<label class="message__label typeSmall" for="contact-phone">Phone (optional)</label>
+					</div>
+					<div class="message__field">
+						<select id="contact-job" class="message__control -select typeSmall" name="jobType" required>
+							<option value="" disabled selected></option>
 							{jobTypes.map((type) => <option value={type}>{type}</option>)}
 						</select>
-					</label>
-					<label class="message__field typeUi">
-						<span>Message</span>
+						<label class="message__label typeSmall" for="contact-job">What’s the job?</label>
+					</div>
+					<div class="message__field -wide">
 						<textarea
+							id="contact-message"
 							class="message__control -message typeSmall"
 							name="message"
-							placeholder="What’s going on, and whereabouts in London?"
 							maxlength="5000"
+							placeholder=" "
 							required></textarea>
-					</label>
-					<Button>Send message</Button>
+						<label class="message__label typeSmall" for="contact-message">What’s going on?</label>
+					</div>
+					<div class="message__send">
+						<Button>Send message</Button>
+					</div>
 				</div>
 			</form>
 		</section>
@@ -115,13 +119,6 @@ const jobTypes = [
 		}
 	}
 
-.message__form,
-.message__content,
-.message__field {
-  display: flex;
-  flex-direction: column;
-}
-
 .message__form {
   border: 1px solid var(--color-line);
   border-radius: 20px;
@@ -129,21 +126,22 @@ const jobTypes = [
 }
 
 .message__content {
-  gap: 20px;
-  padding: 24px;
+  display: grid;
+  gap: 14px;
+  padding: 20px;
 }
 
 .message__field {
-  gap: 10px;
-  color: var(--color-ink);
+  position: relative;
 }
 
 .message__control {
+  display: block;
   width: 100%;
-  height: 52px;
-  padding: 12px 20px;
+  height: 58px;
+  padding: 24px 16px 6px;
   border: 1px solid var(--color-line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--color-white);
   color: var(--color-ink);
   font: inherit;
@@ -162,37 +160,67 @@ const jobTypes = [
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-blue) 18%, transparent);
 }
 
-.message__control::placeholder,
-.message__control.-select:invalid {
-  color: var(--color-ash);
+/* The label sits where the text will go, then shrinks to the top edge on focus or once filled. */
+.message__label {
+  position: absolute;
+  top: 18px;
+  left: 17px;
+  right: 17px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-slate);
+  pointer-events: none;
+  transform-origin: left top;
+  transition:
+    transform 150ms ease,
+    color 150ms ease;
 }
 
-.message__control.-select option {
-  color: var(--color-ink);
+.message__control:is(input, textarea):is(:focus, :not(:placeholder-shown)) + .message__label,
+.message__control.-select:is(:focus, :valid) + .message__label {
+  transform: translateY(-10px) scale(0.75);
+}
+
+.message__control:focus + .message__label {
+  color: var(--color-blue);
 }
 
 .message__control.-select {
   appearance: none;
-  padding-right: 48px;
+  padding-right: 44px;
   background: var(--color-white)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23171717' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E")
-    no-repeat right 20px center;
+    no-repeat right 18px center;
 }
 
 .message__control.-message {
-  height: 140px;
-  padding-top: 14px;
+  height: 150px;
+  padding-top: 28px;
   resize: vertical;
 }
 
+.message__send {
+  margin-top: 6px;
+}
+
+/* Name, email, phone and job type pair up; the message and button span the form. */
 @media (min-width: 810px) {
   .message__content {
-    padding: 36px 36px 32px;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 32px;
+  }
+
+  .message__field.-wide,
+  .message__send {
+    grid-column: 1 / -1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .message__control {
+  .message__control,
+  .message__label {
     transition: none;
   }
 }
