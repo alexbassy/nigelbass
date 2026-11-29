@@ -1,6 +1,5 @@
 ---
-import Button from '../Button.astro';
-import ServiceCards from '../ServiceCards.astro';
+import { services } from '../../data/home';
 ---
 
 <section id="services" class="services">
@@ -10,8 +9,16 @@ import ServiceCards from '../ServiceCards.astro';
 			Domestic plumbing and heating for a £100 callout, and larger jobs quoted up front.
 		</p>
 	</div>
-	<ServiceCards headingLevel={3} />
-	<Button href="/services" reveal>All services</Button>
+	<ul class="services__cards">
+		{
+			services.map((service) => (
+				<li class="services__card" data-js-reveal>
+					<h3 class="typeCardHeading">{service.title}</h3>
+					<p class="services__body typeBody">{service.body}</p>
+				</li>
+			))
+		}
+	</ul>
 </section>
 
 <style>
@@ -38,6 +45,31 @@ import ServiceCards from '../ServiceCards.astro';
 		color: var(--color-blue);
 	}
 
+	.services__cards {
+		display: grid;
+		gap: 10px;
+		width: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.services__card {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: 25px;
+		border: 1px solid var(--color-line-soft);
+		border-radius: 20px;
+		background: var(--color-white);
+		color: var(--color-navy);
+	}
+
+	.services__body {
+		color: var(--color-charcoal);
+		opacity: 0.8;
+	}
+
 	@media (min-width: 810px) {
 		.services {
 			gap: 48px;
@@ -45,6 +77,10 @@ import ServiceCards from '../ServiceCards.astro';
 
 		.services__intro {
 			gap: 16px;
+		}
+
+		.services__cards {
+			grid-template-columns: repeat(3, 1fr);
 		}
 	}
 

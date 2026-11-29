@@ -14,7 +14,7 @@ Marketing site for Nigel Bass, a plumbing and heating engineer.
 ## Site
 
 - **Home:** who Nigel is, experience, area covered, callout charge, call to action.
-- **Services:** one page per service (e.g. boiler repair/servicing, central heating, leaks and burst pipes, bathrooms, renovations, commercial). Exact list to be agreed with Nigel.
+- **Services:** a "What I do" section on the homepage (`services` in `src/data/home.ts`), no separate pages. Exact list to be agreed with Nigel.
 - **Blog:** Laura writes the posts as Markdown in `src/content/blog/` (no CMS, no login). Frontmatter: `title`, `description`, `pubDate`, `author`, optional `cover` (image next to the post), `coverAlt`, `coverCredit`, `draft`. Drafts show in `pnpm dev` only.
 - **Design:** copied from `../atlantic-editorial` (fonts, colours, components, home sections), minus its Packages/plans, Coaching and testimonials. Hero facts, FAQ and bio are draft copy in `src/data/` and `src/components/home/About.astro`, to check with Nigel.
 - **Contact:** contact form, plus phone and email.
@@ -26,7 +26,7 @@ Marketing site for Nigel Bass, a plumbing and heating engineer.
 Copy the setup from `../atlantic-editorial` unless there's a reason not to, minus what this site doesn't need (EmDash CMS, D1/R2/KV, PostHog, consent banner, Vue/React).
 
 - **Astro**, static output (`build.format: "file"`, no-slash URLs). Fonts via Astro's `fonts` config.
-- **Content:** services and blog posts are Markdown content collections (`src/content.config.ts`, `src/content/{services,blog}/`), rendered by `src/pages/{services,blog}/[slug].astro`.
+- **Content:** blog posts are a Markdown content collection (`src/content.config.ts`, `src/content/blog/`), rendered by `src/pages/blog/[slug].astro`.
 - **TypeScript 6**, pinned because `astro check` doesn't support TS 7 yet.
 - **pnpm**, Node 24 (`.nvmrc`).
 - **Biome** for formatting and linting, run with `pnpm exec biome check --write`. Husky + lint-staged pre-commit.

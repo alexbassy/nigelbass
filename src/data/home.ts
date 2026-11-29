@@ -13,6 +13,22 @@ export const heroFacts = [
   },
 ] as const;
 
+// shortcut: draft list, until the final services are agreed with Nigel.
+export const services = [
+  {
+    title: "Emergency plumbing",
+    body: "Leaks, burst pipes and blocked drains across London. £100 callout.",
+  },
+  {
+    title: "Boilers and central heating",
+    body: "Gas Safe registered boiler repairs, servicing and installation.",
+  },
+  {
+    title: "Renovations and commercial work",
+    body: "Plumbing and heating for renovations, offices and corporate projects.",
+  },
+] as const;
+
 export const steps = [
   {
     number: "01",
