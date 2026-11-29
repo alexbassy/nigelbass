@@ -33,7 +33,7 @@ Copy the setup from `../atlantic-editorial` unless there's a reason not to, minu
 - **Vitest** for tests, `astro check` for types.
 - **Cloudflare Workers** (free plan): `wrangler.jsonc` serves `dist/` as static assets. A small Worker (`main`) will be added for the contact form. `pnpm preview` builds and serves through Wrangler on port 8787.
 - **Contact form** (`worker/index.ts`, ported from atlantic-editorial): `POST /api/contact` → origin and size checks → rate limiter (2/min per IP) → honeypot → Turnstile → validation → email via Resend. Only `/api/*` runs the Worker (`run_worker_first`); pages stay static. Job types and error messages are shared in `src/shared/contact.ts`. Secrets (`TURNSTILE_SECRET`, `RESEND_API_KEY`) are set in Cloudflare, never committed; dev values go in `.dev.vars` (copy `.dev.vars.example`, which has Turnstile's test keys). The form only works under `pnpm preview` (port 8787), not `pnpm dev`; without `RESEND_API_KEY` the local server logs the email instead of sending. The real Turnstile site key is in `src/pages/contact.astro`; local builds use the test key from `.env` (copy `.env.example`). Form emails go to Nigel's Gmail and are sent from `mail.atlanticeditorial.com`, the one domain on the Resend free plan (shared with atlantic-editorial).
-- **Deploy:** GitHub Actions on push to `main` (check, test, build, `wrangler deploy`), as in atlantic-editorial's `.github/workflows/deploy.yml`.
+- **Deploy:** Cloudflare Workers Builds (Git integration) builds and deploys every push to `main`; no GitHub Actions. It doesn't run `pnpm check` or `pnpm test`, so run them before pushing (the pre-commit hook runs the tests). Worker secrets are per Worker, set in the dashboard or with `wrangler secret put` from the Mac.
 
 ## Development
 
