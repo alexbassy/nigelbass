@@ -8,15 +8,12 @@ const posts = await publishedPosts();
 
 <Layout
 	title="Blog • Nigel Bass Plumbing & Heating"
-	description="Plain-English advice on plumbing and heating from a London engineer with over 30 years’ experience."
+	description="Advice on plumbing and heating from a London engineer with over 30 years’ experience."
 	viewTransitions
 >
 	<main class="blogIndex">
 		<div class="blogIndex__intro">
 			<h1 class="typeTitle" data-js-reveal>Blog</h1>
-			<p class="blogIndex__lead typeLead" data-js-reveal>
-				Plain-English advice on keeping your plumbing and heating in good shape.
-			</p>
 		</div>
 		{posts.length > 0 ? (
 			<PostCards posts={posts} headingLevel={2} reveal />
@@ -44,10 +41,6 @@ const posts = await publishedPosts();
 		gap: 12px;
 		padding: 0 30px;
 		text-align: center;
-	}
-
-	.blogIndex__lead {
-		color: var(--color-ink);
 	}
 
 	@media (min-width: 810px) {

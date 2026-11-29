@@ -10,9 +10,6 @@ const newest = (await publishedPosts()).slice(0, 6);
 <section id="blog" class="blog">
 	<div class="blog__intro" data-js-reveal>
 		<h2 class="typeDisplay">From the blog</h2>
-		<p class="blog__lead typeLead">
-			Plain-English advice on keeping your plumbing and heating in good shape.
-		</p>
 	</div>
 	<PostCards posts={newest} headingLevel={3} reveal />
 	<Button href="/blog" reveal>Read All Posts</Button>
@@ -38,10 +35,6 @@ const newest = (await publishedPosts()).slice(0, 6);
 		gap: 10px;
 		padding: 0 30px;
 		text-align: center;
-	}
-
-	.blog__lead {
-		color: var(--color-blue);
 	}
 
 	@media (min-width: 810px) {
