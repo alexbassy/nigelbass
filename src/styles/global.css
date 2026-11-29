@@ -53,20 +53,28 @@
 .button {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 8px 8px 8px 22px;
+  padding: 14px 28px;
   border: 0;
   border-radius: 40px;
-  font: inherit;
-  text-decoration: none;
+  background: var(--color-navy);
   color: var(--color-white);
+  text-decoration: none;
   cursor: pointer;
   width: fit-content;
   transition: background-color 150ms ease;
 }
 
+.button:hover:not(:disabled) {
+  background: var(--color-blue);
+}
+
+.button.-small {
+  padding: 10px 22px;
+}
+
 /* The scale eases in on press and snaps back on release. */
 .button:active:not(:disabled) {
+  background: var(--color-deep);
   transform: scale(0.98);
   transition:
     background-color 150ms ease,
@@ -130,68 +138,4 @@
     translate: none;
     filter: none;
   }
-}
-
-.button__label {
-  display: block;
-}
-
-.button__icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 40px;
-  flex: none;
-}
-
-.button__arrow {
-  display: block;
-  width: 16px;
-  height: 16px;
-}
-
-.button.-small {
-  padding: 6px 6px 6px 22px;
-}
-
-.button.-small .button__icon {
-  width: 34px;
-  height: 34px;
-}
-
-.button.-dark {
-  background: var(--color-navy);
-  color: var(--color-white);
-}
-
-.button.-dark:hover:not(:disabled) {
-  background: var(--color-blue);
-}
-
-.button.-dark:active:not(:disabled) {
-  background: var(--color-deep);
-}
-
-.button.-dark .button__icon {
-  background: var(--color-white);
-  color: var(--color-ink);
-}
-
-.button.-light {
-  background: var(--color-white);
-  color: var(--color-blue);
-}
-
-.button.-light:hover:not(:disabled) {
-  background: var(--color-mist);
-}
-
-.button.-light:active:not(:disabled) {
-  background: var(--color-powder);
-}
-
-.button.-light .button__icon {
-  background: var(--color-blue);
-  color: var(--color-white);
 }
