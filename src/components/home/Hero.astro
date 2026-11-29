@@ -1,5 +1,6 @@
 ---
-import { heroFacts } from "../../data/home";
+import { Image } from "astro:assets";
+import nigel from "../../assets/nigel.jpeg";
 import Button from "../Button.astro";
 import WaveGradient from "../WaveGradient.astro";
 ---
@@ -36,16 +37,14 @@ import WaveGradient from "../WaveGradient.astro";
     </p>
     <Button href="/contact" reveal>Get in touch</Button>
   </div>
-  <section class="hero__reviews" aria-label="Prices">
-    {
-      heroFacts.map((fact) => (
-        <div class:list={["hero__review", fact.modifier]}>
-          <p class="hero__factLabel typeCaption">{fact.label}</p>
-          <p class="typeSmall">{fact.text}</p>
-        </div>
-      ))
-    }
-  </section>
+  <Image
+    class="hero__photo"
+    src={nigel}
+    alt="Nigel Bass"
+    widths={[320, 480, 680]}
+    sizes="(min-width: 1200px) 340px, 300px"
+    loading="eager"
+  />
 </section>
 
 <style>
@@ -147,11 +146,27 @@ import WaveGradient from "../WaveGradient.astro";
     text-wrap: pretty;
   }
 
-  .hero__reviews {
-    display: none;
+  /* The selfie is square with Nigel right of centre, so a portrait crop keeps him in the middle. */
+  .hero__photo {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: min(300px, 100%);
+    height: auto;
+    aspect-ratio: 4 / 5;
+    margin: 48px auto 0;
+    border: 6px solid var(--color-white);
+    border-radius: 28px;
+    object-fit: cover;
+    object-position: 64% 30%;
+    box-shadow:
+      0px 2px 4px -1px rgba(0, 0, 0, 0.04),
+      0px 16px 24px -8px rgba(0, 0, 0, 0.06),
+      0px 56px 80px -24px rgba(0, 0, 0, 0.08);
+    animation: hero-card-in 1400ms var(--hero-ease) 400ms both;
   }
 
-  /* The review cards land after the hero's lines, which reveal with the rest of the page. */
+  /* The photo lands after the hero's lines, which reveal with the rest of the page. */
   @keyframes hero-card-in {
     from {
       opacity: 0;
@@ -161,7 +176,7 @@ import WaveGradient from "../WaveGradient.astro";
     }
   }
 
-  /* As the page scrolls away, the copy lags behind and dims while the review cards pull ahead, so the two read as layers at different depths. */
+  /* As the page scrolls away, the copy lags behind and dims while the photo pulls ahead, so the two read as layers at different depths. */
   @keyframes hero-recede {
     to {
       translate: 0 64px;
@@ -176,17 +191,20 @@ import WaveGradient from "../WaveGradient.astro";
   }
 
   @supports (animation-timeline: scroll()) {
-    @media (prefers-reduced-motion: no-preference) {
+    /* Only where the copy and photo sit side by side; stacked, they would overlap. */
+    @media (prefers-reduced-motion: no-preference) and (min-width: 1200px) {
       .hero__inner {
         animation: hero-recede linear both;
         animation-timeline: scroll(root);
         animation-range: 0 70vh;
       }
 
-      .hero__reviews {
-        animation: hero-approach linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 70vh;
+      .hero__photo {
+        animation:
+          hero-card-in 1400ms var(--hero-ease) 400ms both,
+          hero-approach linear both;
+        animation-timeline: auto, scroll(root);
+        animation-range: normal, 0 70vh;
       }
     }
   }
@@ -273,92 +291,13 @@ import WaveGradient from "../WaveGradient.astro";
       max-width: 480px;
     }
 
-    .hero__reviews {
-      display: block;
+    .hero__photo {
       position: absolute;
-      z-index: 1;
-      top: 70px;
-      right: 80px;
-      width: 350px;
-      height: 380px;
-    }
-
-    .hero__review {
-      position: absolute;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      top: 40px;
+      right: 60px;
+      width: 340px;
       margin: 0;
-      padding: 18px 20px;
-      border: 0;
-      border-radius: 20px;
-      background: var(--color-white);
-      box-shadow:
-        0px 0px 0px 1px rgba(0, 0, 0, 0.012),
-        0px 2px 4px -1px rgba(0, 0, 0, 0.03),
-        0px 8px 12px -4px rgba(0, 0, 0, 0.028),
-        0px 16px 24px -8px rgba(0, 0, 0, 0.025),
-        0px 32px 48px -16px rgba(0, 0, 0, 0.022),
-        0px 56px 80px -24px rgba(0, 0, 0, 0.02);
-    }
-
-    .hero__review.-back {
-      z-index: 2;
-      top: 0;
-      left: 0;
-      width: 260px;
-      animation:
-        hero-float-back 5.5s ease-in-out infinite alternate,
-        hero-card-in 1400ms var(--hero-ease) 520ms both;
-    }
-
-    .hero__review.-front {
-      z-index: 1;
-      top: 140px;
-      right: 0;
-      width: 290px;
-      animation:
-        hero-float-front 5.5s ease-in-out infinite alternate,
-        hero-card-in 1400ms var(--hero-ease) 680ms both;
-    }
-
-    @keyframes hero-float-back {
-      from {
-        transform: translateY(4px) rotate(13deg);
-      }
-
-      to {
-        transform: translateY(-10px) rotate(13deg);
-      }
-    }
-
-    @keyframes hero-float-front {
-      from {
-        transform: translateY(-3px) rotate(2deg) skewY(-0.5deg);
-      }
-
-      to {
-        transform: translateY(7px) rotate(2deg) skewY(0.5deg);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero__review.-back,
-      .hero__review.-front {
-        animation: none;
-      }
-
-      .hero__review.-back {
-        transform: rotate(13deg);
-      }
-
-      .hero__review.-front {
-        transform: rotate(2deg);
-      }
-    }
-
-    .hero__factLabel {
-      color: var(--color-blue);
+      rotate: 2deg;
     }
   }
 </style>

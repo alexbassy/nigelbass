@@ -1,18 +1,5 @@
 // shortcut: draft copy, to be checked with Nigel before launch.
 
-export const heroFacts = [
-  {
-    label: "Domestic callout",
-    text: "£100 for standard plumbing and heating jobs at home.",
-    modifier: "-back",
-  },
-  {
-    label: "Larger work",
-    text: "Renovations, offices and commercial projects, quoted per job.",
-    modifier: "-front",
-  },
-] as const;
-
 // shortcut: draft list, until the final services are agreed with Nigel.
 export const services = [
   {
