@@ -41,10 +41,6 @@ const canonical = new URL(
 	Astro.url.pathname.replace(/(\/index)?(\.html|\/)$/, '') || '/',
 	Astro.site,
 ).href;
-// Only the homepage hero sets the serif in italic above the fold. Elsewhere its
-// preload took bandwidth from the post cover, the LCP image.
-const displayPreload =
-	canonical === Astro.site?.href ? [{ style: 'normal' }, { style: 'italic' }] : [{ style: 'normal' }];
 ---
 
 <html class="pageRoot" lang="en-GB">
@@ -52,7 +48,7 @@ const displayPreload =
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-		<Font cssVariable="--font-display" preload={displayPreload} />
+		<Font cssVariable="--font-display" preload={[{ style: 'normal' }]} />
 		<Font cssVariable="--font-sans" preload={[{ style: 'normal' }, { style: 'italic' }]} />
 		<meta name="description" content={description} />
 		{noindex && <meta name="robots" content="noindex" />}

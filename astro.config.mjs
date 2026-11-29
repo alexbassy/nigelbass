@@ -15,7 +15,7 @@ export default defineConfig({
       cssVariable: "--font-display",
       provider: fontProviders.fontsource(),
       weights: ["300 800"],
-      styles: ["normal", "italic"],
+      styles: ["normal"],
       subsets: ["latin"],
       fallbacks: ["Georgia", "serif"],
       display: "block",
