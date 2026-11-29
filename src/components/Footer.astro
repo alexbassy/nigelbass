@@ -1,5 +1,6 @@
 ---
 import { footerLinks, practiceSummary } from '../data/chrome';
+import Van from './Van.astro';
 import WaveGradient from './WaveGradient.astro';
 ---
 
@@ -11,6 +12,7 @@ import WaveGradient from './WaveGradient.astro';
 		<div class="siteFooter__top">
 			<div class="siteFooter__brand">
 				<a class="siteFooter__logo" href="/">
+					<Van class="siteFooter__van" />
 					<span class="siteFooter__name">Nigel Bass</span>
 					<span class="typeCaption">Plumbing &amp; Heating</span>
 				</a>
@@ -98,6 +100,16 @@ import WaveGradient from './WaveGradient.astro';
 		gap: 2px;
 		color: inherit;
 		text-decoration: none;
+	}
+
+	/* On navy the van keeps its blue, with pale wheels so they don't vanish. */
+	.siteFooter__logo :global(.siteFooter__van) {
+		--van-body: #4a77d4;
+		--van-wheel: var(--color-periwinkle);
+		--van-glass: var(--color-deep);
+
+		width: 72px;
+		margin-bottom: 12px;
 	}
 
 	.siteFooter__name {

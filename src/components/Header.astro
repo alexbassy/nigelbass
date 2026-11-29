@@ -2,13 +2,17 @@
 import { headerLinks } from '../data/chrome';
 import Button from './Button.astro';
 import Menu from './Menu.astro';
+import Van from './Van.astro';
 ---
 
 <header class="siteHeader" transition:persist="site-header">
 	<div class="siteHeader__bar">
 		<a class="siteHeader__logo" href="/">
-			<span class="siteHeader__name">Nigel Bass</span>
-			<span class="siteHeader__trade typeCaption">Plumbing &amp; Heating</span>
+			<Van class="siteHeader__van" />
+			<span class="siteHeader__words">
+				<span class="siteHeader__name">Nigel Bass</span>
+				<span class="siteHeader__trade typeCaption">Plumbing &amp; Heating</span>
+			</span>
 		</a>
 		<nav class="siteHeader__nav" aria-label="Primary">
 			{
@@ -57,13 +61,23 @@ import Menu from './Menu.astro';
 		padding: 10px 16px;
 	}
 
-	/* A text wordmark until Nigel has a logo. */
+	/* Nigel's van beside a text wordmark. */
 	.siteHeader__logo {
 		display: flex;
-		flex-direction: column;
+		align-items: center;
+		gap: 12px;
 		flex: none;
 		color: var(--color-navy);
 		text-decoration: none;
+	}
+
+	.siteHeader__logo :global(.siteHeader__van) {
+		width: 52px;
+	}
+
+	.siteHeader__words {
+		display: flex;
+		flex-direction: column;
 	}
 
 	.siteHeader__name {
