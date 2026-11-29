@@ -19,17 +19,17 @@ export const services = [
 export const steps = [
   {
     number: "01",
-    title: "Tell me about the job",
-    body: "Send a request describing the problem and where you are in London.",
+    title: "Send a request",
+    body: "Tell me what the problem is and where you are.",
   },
   {
     number: "02",
     title: "Book a consultation",
-    body: "Pick a time for me to come and take a look.",
+    body: "I come and look at the job.",
   },
   {
     number: "03",
-    title: "Accept the quote and book in",
-    body: "Happy with the quote? Choose a service date and I’ll get it done.",
+    title: "Quote and service date",
+    body: "Accept the quote and we book a date for the work.",
   },
 ] as const;

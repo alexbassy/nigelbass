@@ -1,6 +1,6 @@
 export const headerLinks = [
   { label: "Services", href: "/#services" },
-  { label: "How it works", href: "/#process" },
+  { label: "How I work", href: "/#process" },
   { label: "About", href: "/#about" },
   { label: "FAQ", href: "/#faq" },
   { label: "Blog", href: "/blog" },
@@ -8,7 +8,7 @@ export const headerLinks = [
 
 export const footerLinks = [
   { label: "Services", href: "/#services" },
-  { label: "How it works", href: "/#process" },
+  { label: "How I work", href: "/#process" },
   { label: "About", href: "/#about" },
   { label: "FAQ", href: "/#faq" },
   { label: "Blog", href: "/blog" },

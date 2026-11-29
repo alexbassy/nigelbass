@@ -20,28 +20,18 @@ import nigel from '../../assets/nigel.jpeg';
 			sizes="(min-width: 810px) 200px, 30vw"
 			data-js-reveal
 		/>
-		<div class="principle__intro" data-js-reveal>
-			<p class="typeBody">You might be dealing with:</p>
-			<ul class="principle__feelings">
-				<li class="principle__feeling typeBody">
-					<strong class="principle__strong">A leak</strong> or a burst pipe that needs sorting today.
-				</li>
-				<li class="principle__feeling typeBody">
-					<strong class="principle__strong">A boiler</strong> that’s playing up just as the weather turns.
-				</li>
-				<li class="principle__feeling typeBody">
-					<strong class="principle__strong">A renovation</strong> or office fit-out that needs a plumber who turns up.
-				</li>
-			</ul>
-			<p class="typeBody">I’ve been doing this for over 30 years, and I work by one rule:</p>
-		</div>
-		<div class="principle__outro" data-js-reveal>
-			<p class="principle__statement typeBody">
-				do the job properly, explain what I’m doing, and leave the place as I found it.
+		{/* shortcut: draft copy, to check with Nigel. */}
+		<div class="principle__text" data-js-reveal>
+			<p class="typeBody">
+				Leaks, burst pipes, boilers that have packed up, radiators that won’t heat, new bathrooms and
+				full renovations. I’ve been doing this work for over 30 years.
 			</p>
 			<p class="typeBody">
-				No upselling, no vanishing halfway through. Just a Gas Safe registered engineer who gets it
-				fixed so you can <strong class="principle__strong">stop worrying</strong> about it.
+				You deal with me from the first call to the finished job. I’ll come and look, tell you what
+				needs doing and what it’ll cost, and then do the work.
+			</p>
+			<p class="typeBody">
+				I’m Gas Safe registered, based in Enfield, and I work right across London.
 			</p>
 		</div>
 	</div>
@@ -80,7 +70,7 @@ import nigel from '../../assets/nigel.jpeg';
 		display: block;
 	}
 
-		.principle__body {
+	.principle__body {
 		display: flow-root;
 		width: 100%;
 		color: var(--color-navy);
@@ -100,25 +90,8 @@ import nigel from '../../assets/nigel.jpeg';
 		box-shadow: 0 10px 30px rgba(6, 38, 76, 0.12);
 	}
 
-	.principle__intro > * + *,
-	.principle__outro > * + * {
+	.principle__text > * + * {
 		margin-top: 20px;
-	}
-
-	/* The principle reads on from the intro's last line. */
-	.principle__outro {
-		margin-top: 6px;
-	}
-
-	.principle__feelings {
-		margin: 0;
-		padding-left: 1.25em;
-		list-style: disc;
-	}
-
-	.principle__strong,
-	.principle__statement {
-		font-weight: 700;
 	}
 
 	@media (min-width: 810px) {
