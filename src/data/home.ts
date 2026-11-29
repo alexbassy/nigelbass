@@ -16,22 +16,17 @@ export const heroFacts = [
 export const steps = [
   {
     number: "01",
-    title: "Get in touch",
-    body: "Send a message with what’s going on and where you are in London. Photos help.",
+    title: "Tell me about the job",
+    body: "Send a request describing the problem and where you are in London.",
   },
   {
     number: "02",
-    title: "Callout or quote",
-    body: "Domestic jobs start with a £100 callout. Renovations and commercial work get a quote first.",
+    title: "Book a consultation",
+    body: "Pick a time for me to come and take a look.",
   },
   {
     number: "03",
-    title: "The work gets done",
-    body: "Done properly the first time, with over 30 years’ experience behind it.",
-  },
-  {
-    number: "04",
-    title: "Tidy and finished",
-    body: "Everything tested, the space left clean, and you get on with your day.",
+    title: "Accept the quote and book in",
+    body: "Happy with the quote? Choose a service date and I’ll get it done.",
   },
 ] as const;

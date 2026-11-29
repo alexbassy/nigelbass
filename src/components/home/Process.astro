@@ -6,8 +6,8 @@ import { steps } from '../../data/home';
 	<div class="process__intro" data-js-reveal>
 		<h2 class="process__title typeDisplay">How it works</h2>
 		<p class="process__lead typeLead">
-			Whether it’s a dripping tap or a full office refit, every job starts the same way, and you
-			always know <strong class="process__emphasis">what it’ll cost</strong> before I start.
+			Three simple steps, and you know
+			<strong class="process__emphasis">what it’ll cost</strong> before any work starts.
 		</p>
 	</div>
 	<ol class="process__steps">
@@ -89,7 +89,7 @@ import { steps } from '../../data/home';
 
 	@media (min-width: 810px) {
 		.process__steps {
-			grid-template-columns: 1fr 1fr;
+			grid-template-columns: repeat(3, 1fr);
 		}
 	}
 
