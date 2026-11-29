@@ -2,7 +2,7 @@
   --color-canvas: #fcfcfc;
   --color-white: #fff;
   --color-ink: #171717;
-  --color-blue: #3059b2;
+  --color-blue: #1f4fff;
   --color-navy: #344974;
   --color-deep: #06264c;
   --color-line: #e6e6e6;
@@ -15,9 +15,9 @@
   --color-canvas-soft: color-mix(in srgb, var(--color-canvas) 85%, transparent);
   --color-charcoal: #212121;
   --color-alert: #ff3b30;
-  --color-mist: #f2f6ff;
-  --color-periwinkle: #afc4ea;
-  --color-powder: #b7c9ef;
+  --color-mist: #eef2ff;
+  --color-periwinkle: #b3c4ff;
+  --color-powder: #c2cfff;
   --color-slate: #3d537b;
   --color-star: #f5b82e;
   --color-silver: #d9d9d9;
