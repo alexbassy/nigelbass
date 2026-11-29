@@ -13,59 +13,6 @@ export const heroFacts = [
   },
 ] as const;
 
-export const burdens = [
-  "Water where it shouldn’t be.",
-  "The boiler won’t fire up.",
-  "Radiators cold at the top.",
-  "Builders who never call back.",
-  "No idea what it’ll cost.",
-] as const;
-
-export const responses = [
-  "Leaks traced and fixed properly.",
-  "Gas Safe registered boiler repairs.",
-  "Heating balanced and running right.",
-  "One engineer who turns up.",
-  "£100 callout, quotes up front.",
-] as const;
-
-// The 32 boroughs and the City, so "all of London" reads as it is.
-export const areas = [
-  "Enfield",
-  "Barnet",
-  "Haringey",
-  "Waltham Forest",
-  "Islington",
-  "Hackney",
-  "Camden",
-  "City of London",
-  "Westminster",
-  "Tower Hamlets",
-  "Newham",
-  "Redbridge",
-  "Havering",
-  "Barking and Dagenham",
-  "Greenwich",
-  "Lewisham",
-  "Southwark",
-  "Lambeth",
-  "Wandsworth",
-  "Kensington and Chelsea",
-  "Hammersmith and Fulham",
-  "Brent",
-  "Harrow",
-  "Hillingdon",
-  "Ealing",
-  "Hounslow",
-  "Richmond upon Thames",
-  "Kingston upon Thames",
-  "Merton",
-  "Sutton",
-  "Croydon",
-  "Bromley",
-  "Bexley",
-] as const;
-
 export const steps = [
   {
     number: "01",

@@ -4,7 +4,6 @@ import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import '../styles/typography.css';
 import BackToTop from '../components/BackToTop.astro';
-import ClosingCtaBlock from '../components/ClosingCtaBlock.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 
@@ -46,8 +45,6 @@ const canonical = new URL(
 // preload took bandwidth from the post cover, the LCP image.
 const displayPreload =
 	canonical === Astro.site?.href ? [{ style: 'normal' }, { style: 'italic' }] : [{ style: 'normal' }];
-// Forwarding an empty slot would suppress the default ClosingCtaBlock.
-const hasClose = Astro.slots.has('close');
 ---
 
 <html class="pageRoot" lang="en-GB">
@@ -86,7 +83,6 @@ const hasClose = Astro.slots.has('close');
 		</script>
 		<Header />
 		<slot />
-		{hasClose ? <slot name="close" /> : <ClosingCtaBlock />}
 		<Footer />
 		<BackToTop />
 	</body>
