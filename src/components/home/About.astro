@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import nigel from '../../assets/nigel.jpeg';
 import Counter from '../Counter.astro';
 // shortcut: draft bio; replace with Nigel's own words.
 ---
@@ -8,15 +6,6 @@ import Counter from '../Counter.astro';
 <section id="about" class="about">
 	<h2 class="about__title typeDisplay" data-js-reveal>About Nigel</h2>
 	<div class="about__body">
-		{/* Floats right so the bio wraps around it. */}
-		<Image
-			class="about__photo"
-			src={nigel}
-			alt="Nigel Bass"
-			widths={[240, 400]}
-			sizes="(min-width: 810px) 200px, 28vw"
-			data-js-reveal
-		/>
 		<div class="about__bio typeLead">
 			<p data-js-reveal>
 				I’m Nigel Bass, a Gas Safe registered plumbing and heating engineer. I’ve been in the trade
@@ -72,27 +61,12 @@ import Counter from '../Counter.astro';
 		text-align: center;
 	}
 
-	/* Block flow, not flex, so the paragraphs wrap around the floated photo. */
 	.about__body {
-		display: flow-root;
 		width: 100%;
 		padding: 0 20px;
 		color: var(--color-navy);
 	}
 
-	/* The selfie has Nigel right of centre, so the square crop leans that way. */
-	.about__photo {
-		float: right;
-		width: clamp(120px, 30vw, 200px);
-		height: auto;
-		aspect-ratio: 1;
-		margin: 6px 0 16px clamp(16px, 4vw, 32px);
-		border: 5px solid var(--color-white);
-		border-radius: 24px;
-		object-fit: cover;
-		object-position: 64% 40%;
-		box-shadow: 0 10px 30px rgba(6, 38, 76, 0.12);
-	}
 
 	.about__bio p {
 		margin: 0;
