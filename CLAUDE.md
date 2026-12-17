@@ -26,6 +26,7 @@ Marketing site for Nigel Bass, a plumbing and heating engineer.
   - He explains trade terms in brackets, e.g. "domestic (meaning non-business premises)".
   - Headings can be punchy: "The bottom line: …", "warning signs not to mess about with".
   - Avoid the "it's not this, it's that" setup.
+  - Say "in the trade", never "on the tools".
 - **Design:** copied from `../atlantic-editorial` (fonts, colours, components, home sections), minus its Packages/plans, Coaching and testimonials. Hero facts, FAQ and bio are draft copy in `src/data/` and `src/components/home/About.astro`, to check with Nigel.
 - **Contact:** contact form, plus phone and email.
 - **Photos:** Unsplash, credited where the licence asks for it. Replace with Nigel's own job photos when available.

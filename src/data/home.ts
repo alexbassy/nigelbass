@@ -29,7 +29,7 @@ export const burdens = [
 export const responses = [
   "Heating and hot water back on, sharpish.",
   "I’ll find the leak and fix it properly.",
-  "Gas Safe, with 30+ years on the tools.",
+  "Gas Safe, with 30+ years in the trade.",
   "A clear price before I start. £70 callout.",
   "I turn up on time and keep you posted.",
 ] as const;

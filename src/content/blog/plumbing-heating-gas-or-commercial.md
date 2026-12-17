@@ -13,7 +13,7 @@ In England, the main route in is the Level 3 Plumbing and Domestic Heating Techn
 
 Partway through, you pick a specialism. The options cover domestic gas and heating, other kinds of domestic heating such as oil or environmental technologies, and non-domestic plumbing in places like schools, hospitals and offices. Courses and options get updated from time to time, so check the details with your college and your employer.
 
-If you’re older and changing career, there are college and private courses too. Be careful with the ones that promise to make you a fully qualified plumber in a few weeks. There’s no substitute for time on the tools with someone who knows what they’re doing.
+If you’re older and changing career, there are college and private courses too. Be careful with the ones that promise to make you a fully qualified plumber in a few weeks. There’s no substitute for time in the trade with someone who knows what they’re doing.
 
 ## Domestic plumbing
 
