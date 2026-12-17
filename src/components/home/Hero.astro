@@ -27,15 +27,20 @@ import Pipes from "./Pipes.astro";
         <p class="typeCaption">Gas Safe registered</p>
       </div>
       <h1 class="hero__title typeDisplay" data-js-reveal>
-        Keeping London homes warm<br class="hero__break" />{" "}
-        <span class="hero__accent">for over 30 years</span>
+        Reliable plumbing and heating for London homes and businesses<br
+          class="hero__break"
+        />{" "}
+        <span class="hero__end"
+          >that <span class="hero__accent">want the job done properly</span>, first time</span
+        >
       </h1>
     </div>
     <p class="hero__support typeLead" data-js-reveal>
-      Boilers, central heating and plumbing, from an engineer who does the
-      work himself.
+      Say goodbye to dodgy quotes, bodge jobs and cold showers. Get your boiler,
+      heating and plumbing sorted by a Gas&nbsp;Safe engineer with over 30 years’
+      experience.
     </p>
-    <Button href="/contact" reveal>Get in touch</Button>
+    <Button href="/contact" reveal>Book a callout</Button>
   </div>
 </section>
 
@@ -124,14 +129,14 @@ import Pipes from "./Pipes.astro";
   }
 
   .hero__title {
-    font-size: 38px;
-    text-wrap: pretty;
+    font-size: 32px;
+    text-wrap: balance;
   }
 
   .hero__support {
     max-width: 28rem;
     color: var(--color-navy);
-    text-wrap: pretty;
+    text-wrap: balance;
   }
 
   /* On a phone the badge shrinks to a small pill, and the extra room above and below it sets the headline lower, nearer the middle of the first screen. */
@@ -170,7 +175,7 @@ import Pipes from "./Pipes.astro";
     }
 
     .hero__title {
-      font-size: 48px;
+      font-size: 42px;
     }
   }
 
@@ -182,19 +187,25 @@ import Pipes from "./Pipes.astro";
 
     .hero__intro {
       gap: 32px;
-      max-width: 800px;
+      max-width: 980px;
     }
 
     .hero__title {
-      font-size: 58px;
+      font-size: 48px;
     }
 
     .hero__break {
       display: block;
     }
 
+    /* The end of the headline gets its own lines, split evenly so no word is left on its own. */
+    .hero__end {
+      display: block;
+      text-wrap: balance;
+    }
+
     .hero__support {
-      max-width: 560px;
+      max-width: 620px;
     }
   }
 </style>
