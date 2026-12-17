@@ -3,15 +3,15 @@ import { publishedPosts } from '../../lib/posts';
 import Button from '../Button.astro';
 import PostCards from '../PostCards.astro';
 
-const newest = (await publishedPosts()).slice(0, 6);
+const first = (await publishedPosts()).slice(0, 6);
 ---
 
-{newest.length > 0 && (
+{first.length > 0 && (
 <section id="blog" class="blog">
 	<div class="blog__intro" data-js-reveal>
 		<h2 class="typeDisplay">From the blog</h2>
 	</div>
-	<PostCards posts={newest} headingLevel={3} reveal />
+	<PostCards posts={first} headingLevel={3} reveal />
 	<Button href="/blog" reveal>Read All Posts</Button>
 </section>
 )}

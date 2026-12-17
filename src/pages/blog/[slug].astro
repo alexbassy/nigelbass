@@ -8,14 +8,14 @@ import Layout from '../../layouts/Layout.astro';
 import { formatDate, postHref, publishedPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
-	// Newest first, so `previous` is the newer post.
+	// Oldest first, so `previous` is the post before this one in the list and `next` the one after.
 	const posts = await publishedPosts();
 	return posts.map((post, index) => ({
 		params: { slug: post.id },
 		props: {
 			post,
-			previous: posts[index + 1],
-			next: posts[index - 1],
+			previous: posts[index - 1],
+			next: posts[index + 1],
 			more: posts.filter((other) => other !== post).slice(0, 2),
 		},
 	}));
