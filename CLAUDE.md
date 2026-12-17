@@ -16,6 +16,16 @@ Marketing site for Nigel Bass, a plumbing and heating engineer.
 - **Home:** who Nigel is, experience, area covered, callout charge, call to action.
 - **Services:** a "What I do" section on the homepage (`services` in `src/data/home.ts`), no separate pages. Exact list to be agreed with Nigel.
 - **Blog:** Laura writes the posts as Markdown in `src/content/blog/` (no CMS, no login). Frontmatter: `title`, `description`, `pubDate`, `author`, optional `cover` (image next to the post), `coverAlt`, `coverCredit`, `draft`. Drafts show in `pnpm dev` only.
+- **Blog voice** (learned from Laura's edits to the first three posts). Every post is in Nigel's first person, British English, and opens with the disclaimer blockquote: educational content, not plumbing advice; get in touch for an emergency callout with Nigel or another plumber; don't attempt a fix if unsure; for gas, ring 0800 111 999. Around 1,300 to 1,450 words is fine.
+  - Plain-spoken and a bit cheeky, more conversational than formal: "dodgy", "bodge job", "make a few quid", "sharpish", "by my reckoning", "a fair share of", "I'm betting", "to be honest", "pardon my French", "out the eyeballs". To young plumbers he says "mate".
+  - Mild swearing is fine and in character: "bloody" (a "bloody dirty job", "bloody extortionate"), "for Christ's sake". Use it sparingly, a couple of times a post at most.
+  - Catchphrases: "You may be thinking…", "proper job", "lovely jubbly" (two b's, can start with "Well,"), "he who dares wins". One or two a post, placed where they land naturally.
+  - He adds asides from his own experience and his opinions: London parking is a running pet hate; hands-on experience beats textbook qualifications; as an independent plumber, "it's me who shows up every time"; "like myself" when he mentions being Gas Safe registered or honest.
+  - He adds practical, customer-friendly tips: get a visitor's parking permit for the plumber, ask for a price range when an exact quote isn't possible, pay invoices promptly (commercial jobs typically within 30 days or at month end).
+  - He's blunt about danger: "dangerous stuff, not to be messed with", "there is no grey area", "don't wait around".
+  - He explains trade terms in brackets, e.g. "domestic (meaning non-business premises)".
+  - Headings can be punchy: "The bottom line: …", "warning signs not to mess about with".
+  - Avoid the "it's not this, it's that" setup.
 - **Design:** copied from `../atlantic-editorial` (fonts, colours, components, home sections), minus its Packages/plans, Coaching and testimonials. Hero facts, FAQ and bio are draft copy in `src/data/` and `src/components/home/About.astro`, to check with Nigel.
 - **Contact:** contact form, plus phone and email.
 - **Photos:** Unsplash, credited where the licence asks for it. Replace with Nigel's own job photos when available.
