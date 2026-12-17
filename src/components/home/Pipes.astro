@@ -1,0 +1,371 @@
+---
+// A pale map of pipes across the hero in the style of the London Underground map: a loop in
+// the middle like the Circle line, lines crossing it at right angles and 45°, rounded corners,
+// a river winding along the bottom like the Thames, interchange rings wherever lines cross and
+// ticks for stations along each run. It's an original layout in that style, not a copy of the
+// real map. Every line is the same colour, slugs of water flow along them, and it's drawn light
+// so the headline reads clearly over it. With reduced motion the map stays but the water is still.
+//
+// The map is drawn in a 1280 x 640 box that covers the hero, cropped from the centre on
+// narrower screens so the 45° angles stay true.
+
+type Point = [number, number];
+
+/** A path through the points, each corner rounded like a line on the Tube map. */
+const roundedPath = (points: Point[], { radius = 26, closed = false } = {}) => {
+	const at = (i: number) => points[(i + points.length) % points.length];
+	const corner = (i: number) => {
+		const [px, py] = at(i - 1);
+		const [cx, cy] = at(i);
+		const [nx, ny] = at(i + 1);
+		const inLength = Math.hypot(cx - px, cy - py);
+		const outLength = Math.hypot(nx - cx, ny - cy);
+		const r = Math.min(radius, inLength / 2, outLength / 2);
+		const a = [cx - ((cx - px) / inLength) * r, cy - ((cy - py) / inLength) * r];
+		const b = [cx + ((nx - cx) / outLength) * r, cy + ((ny - cy) / outLength) * r];
+		return `L${a[0].toFixed(1)} ${a[1].toFixed(1)}Q${cx} ${cy} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+	};
+	if (closed) {
+		const [x0, y0] = points[0];
+		const [x1, y1] = points[1];
+		let d = `M${(x0 + x1) / 2} ${(y0 + y1) / 2}`;
+		for (let i = 1; i <= points.length; i++) d += corner(i);
+		return `${d}Z`;
+	}
+	let d = `M${points[0][0]} ${points[0][1]}`;
+	for (let i = 1; i < points.length - 1; i++) d += corner(i);
+	const [lx, ly] = points[points.length - 1];
+	return `${d}L${lx} ${ly}`;
+};
+
+/** Each straight run of a line, as pairs of points. */
+const segmentsOf = ({ points, closed }: Line): [Point, Point][] =>
+	points
+		.map((p, i): [Point, Point] => [p, points[(i + 1) % points.length]])
+		.slice(0, closed ? points.length : points.length - 1);
+
+type Line = { points: Point[]; closed?: boolean };
+
+const lines: Line[] = [
+	// The loop in the middle, like the Circle line.
+	{
+		points: [
+			[470, 190],
+			[820, 190],
+			[880, 250],
+			[880, 360],
+			[820, 420],
+			[540, 420],
+			[470, 350],
+		],
+		closed: true,
+	},
+	// East to west through the middle, like the Central line.
+	{
+		points: [
+			[-20, 330],
+			[200, 330],
+			[260, 290],
+			[1040, 290],
+			[1100, 230],
+			[1300, 230],
+		],
+	},
+	// North to south, with two branches running side by side, like the Northern line.
+	{
+		points: [
+			[600, -20],
+			[600, 110],
+			[560, 150],
+			[560, 660],
+		],
+	},
+	{
+		points: [
+			[690, -20],
+			[690, 110],
+			[600, 200],
+			[600, 660],
+		],
+	},
+	// A long diagonal from the north-east, like the Victoria line.
+	{
+		points: [
+			[1180, -20],
+			[1180, 60],
+			[940, 300],
+			[940, 660],
+		],
+	},
+	// Across the top, like the Piccadilly line.
+	{
+		points: [
+			[-20, 150],
+			[250, 150],
+			[330, 70],
+			[900, 70],
+			[960, 130],
+			[1300, 130],
+		],
+	},
+	// Along the south of the loop, like the District line.
+	{
+		points: [
+			[-20, 470],
+			[380, 470],
+			[416, 434],
+			[880, 434],
+			[940, 494],
+			[1300, 494],
+		],
+	},
+	// Down the west side, like the Jubilee line.
+	{
+		points: [
+			[-20, 40],
+			[120, 40],
+			[180, 100],
+			[180, 400],
+			[250, 470],
+		],
+	},
+	// In from the east, like the Metropolitan line.
+	{
+		points: [
+			[1300, 400],
+			[1080, 400],
+			[1020, 340],
+			[1020, -20],
+		],
+	},
+	// A short line in from the west, like the Bakerloo line.
+	{
+		points: [
+			[-20, 230],
+			[330, 230],
+			[400, 160],
+			[400, -20],
+		],
+	},
+];
+
+// A river winding along the bottom, like the Thames.
+const river: Point[] = [
+	[-20, 520],
+	[230, 520],
+	[290, 580],
+	[520, 580],
+	[580, 520],
+	[700, 520],
+	[760, 580],
+	[980, 580],
+	[1040, 520],
+	[1300, 520],
+];
+
+/** Where two straight runs cross, if they do. */
+const crossing = ([a, b]: [Point, Point], [c, d]: [Point, Point]): Point | undefined => {
+	const r = [b[0] - a[0], b[1] - a[1]];
+	const s = [d[0] - c[0], d[1] - c[1]];
+	const denominator = r[0] * s[1] - r[1] * s[0];
+	if (Math.abs(denominator) < 1e-9) return undefined;
+	const t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / denominator;
+	const u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / denominator;
+	if (t < 0 || t > 1 || u < 0 || u > 1) return undefined;
+	return [a[0] + t * r[0], a[1] + t * r[1]];
+};
+
+const near = (p: Point, q: Point, distance: number) => Math.hypot(p[0] - q[0], p[1] - q[1]) < distance;
+const onMap = ([x, y]: Point) => x > 10 && x < 1270 && y > 10 && y < 630;
+
+// Interchange rings wherever two lines cross.
+const interchanges: Point[] = [];
+lines.forEach((line, i) => {
+	for (const other of lines.slice(i + 1))
+		for (const s of segmentsOf(line))
+			for (const o of segmentsOf(other)) {
+				const p = crossing(s, o);
+				if (p && onMap(p) && !interchanges.some((q) => near(p, q, 24))) interchanges.push(p);
+			}
+});
+
+// Station ticks every so often along each straight run, clear of corners and interchanges,
+// alternating sides.
+const stations: { at: Point; dir: Point }[] = [];
+for (const line of lines) {
+	let side = 1;
+	for (const [a, b] of segmentsOf(line)) {
+		const length = Math.hypot(b[0] - a[0], b[1] - a[1]);
+		const along: Point = [(b[0] - a[0]) / length, (b[1] - a[1]) / length];
+		for (let t = 70; t < length - 45; t += 115) {
+			const at: Point = [a[0] + along[0] * t, a[1] + along[1] * t];
+			if (!onMap(at) || interchanges.some((q) => near(at, q, 30))) continue;
+			stations.push({ at, dir: [-along[1] * side, along[0] * side] });
+			side = -side;
+		}
+	}
+}
+
+// Water flows at the same speed on every line, with a slug for about every 420 units of line.
+const flows = lines.map((line) => {
+	const length = segmentsOf(line).reduce((sum, [a, b]) => sum + Math.hypot(b[0] - a[0], b[1] - a[1]), 0);
+	const duration = length / 120;
+	const count = Math.max(1, Math.round(length / 420));
+	return {
+		d: roundedPath(line.points, { closed: line.closed }),
+		duration: duration.toFixed(2),
+		delays: Array.from({ length: count }, (_, k) => ((duration * k) / count + (length % 7)).toFixed(2)),
+	};
+});
+
+// A slug of water is three layers that share a leading edge: a long faint tail, a fuller body
+// and a bright glint at the front. Their lengths (percent of the line) are set in the styles.
+const layers = ['tail', 'body', 'glint'];
+---
+
+<div class="pipes" aria-hidden="true">
+	<svg class="pipes__map" viewBox="0 0 1280 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+		<path class="pipes__river" d={roundedPath(river, { radius: 50 })} />
+		{flows.map(({ d }) => <path class="pipes__wall" d={d} />)}
+		{flows.map(({ d }) => <path class="pipes__bore" d={d} />)}
+		{
+			flows.map(({ d, duration, delays }) =>
+				delays.map((delay) =>
+					layers.map((part) => (
+						<path
+							class:list={['pipes__water', `-${part}`]}
+							d={d}
+							pathLength="100"
+							style={`--duration: ${duration}s; --delay: -${delay}s`}
+						/>
+					)),
+				),
+			)
+		}
+		{
+			stations.map(({ at: [x, y], dir: [dx, dy] }) => (
+				<path
+					class="pipes__station"
+					d={`M${(x + dx * 6).toFixed(1)} ${(y + dy * 6).toFixed(1)}l${(dx * 8).toFixed(1)} ${(dy * 8).toFixed(1)}`}
+				/>
+			))
+		}
+		{interchanges.map(([x, y]) => <circle class="pipes__interchange" cx={x.toFixed(1)} cy={y.toFixed(1)} r="8" />)}
+	</svg>
+</div>
+
+<style>
+	.pipes {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		overflow: hidden;
+		pointer-events: none;
+		/* Fade the map out at the foot of the hero and at its sides. */
+		mask-image:
+			linear-gradient(to bottom, #000 80%, transparent),
+			linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+		mask-composite: intersect;
+	}
+
+	.pipes__map {
+		width: 100%;
+		height: 100%;
+	}
+
+	.pipes__map path {
+		fill: none;
+	}
+
+	.pipes__river {
+		stroke: rgb(11 106 162 / 0.1);
+		stroke-width: 30;
+	}
+
+	/* One colour for every line, kept light so text reads clearly on top. */
+	.pipes__wall {
+		stroke: rgb(11 106 162 / 0.08);
+		stroke-width: 11;
+	}
+
+	.pipes__bore {
+		stroke: rgb(255 255 255 / 0.28);
+		stroke-width: 5;
+	}
+
+	.pipes__station {
+		stroke: rgb(11 106 162 / 0.12);
+		stroke-width: 4;
+	}
+
+	.pipes__interchange {
+		fill: rgb(255 255 255 / 0.6);
+		stroke: rgb(11 106 162 / 0.14);
+		stroke-width: 3.5;
+	}
+
+	/* Each layer's dash ends at the same moving point, so the tail trails behind the glint. The
+	   gap is longer than the line, so only one copy of each slug shows. */
+	.pipes__water {
+		stroke-linecap: round;
+		animation-duration: var(--duration);
+		animation-delay: var(--delay);
+		animation-timing-function: linear;
+		animation-iteration-count: infinite;
+	}
+
+	.pipes__water.-tail {
+		stroke: rgb(140 200 235 / 0.3);
+		stroke-width: 5.5;
+		stroke-dasharray: 8 200;
+		animation-name: pipes-flow-tail;
+	}
+
+	.pipes__water.-body {
+		stroke: rgb(90 170 220 / 0.4);
+		stroke-width: 4.5;
+		stroke-dasharray: 3.5 200;
+		animation-name: pipes-flow-body;
+	}
+
+	.pipes__water.-glint {
+		stroke: rgb(255 255 255 / 0.85);
+		stroke-width: 2.2;
+		stroke-dasharray: 0.6 200;
+		animation-name: pipes-flow-glint;
+	}
+
+	/* From each dash ending at the start of the line to its front passing the end. */
+	@keyframes pipes-flow-tail {
+		from {
+			stroke-dashoffset: 8;
+		}
+		to {
+			stroke-dashoffset: -100.6;
+		}
+	}
+
+	@keyframes pipes-flow-body {
+		from {
+			stroke-dashoffset: 3.5;
+		}
+		to {
+			stroke-dashoffset: -105.1;
+		}
+	}
+
+	@keyframes pipes-flow-glint {
+		from {
+			stroke-dashoffset: 0.6;
+		}
+		to {
+			stroke-dashoffset: -108;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pipes__water {
+			display: none;
+		}
+	}
+</style>
