@@ -3,35 +3,53 @@ import { Image } from 'astro:assets';
 import nigel from '../../assets/nigel.jpeg';
 ---
 
+{/* shortcut: draft copy, to check with Nigel. */}
 <section id="intro" class="principle">
 	<div class="principle__heading" data-js-reveal>
 		<p class="principle__eyebrow typeBody">Plumbing &amp; Heating</p>
 		<h2 class="principle__title typeDisplay">
-			From a leaky tap <span class="principle__titleLine">to a new boiler</span>
+			Your home deserves <span class="principle__titleLine">a proper job</span>
 		</h2>
 	</div>
 	<div class="principle__body">
-		{/* Floats right so the text wraps around it. */}
-		<Image
-			class="principle__photo"
-			src={nigel}
-			alt="Nigel Bass"
-			widths={[240, 400]}
-			sizes="(min-width: 810px) 200px, 30vw"
-			data-js-reveal
-		/>
-		{/* shortcut: draft copy, to check with Nigel. */}
-		<div class="principle__text" data-js-reveal>
-			<p class="typeBody">
-				I’m Nigel, a Gas Safe registered plumbing and heating engineer. I’m based in Enfield and work
-				right across London.
+		{/* The photo floats right so the text wraps around it. */}
+		<figure class="principle__figure" data-js-reveal>
+			<Image
+				class="principle__headshot"
+				src={nigel}
+				alt="Nigel Bass"
+				width={180}
+				layout="constrained"
+				sizes="(min-width: 644px) 180px, (min-width: 400px) 28vw, 112px"
+			/>
+			<figcaption class="principle__name typeCaption">Nigel Bass, Gas&nbsp;Safe registered</figcaption>
+		</figure>
+		<div class="principle__intro" data-js-reveal>
+			<p class="typeBody">You may be feeling:</p>
+			<ul class="principle__feelings">
+				<li class="principle__feeling typeBody">
+					<strong class="principle__strong">Stressed</strong> by a boiler that’s packed up, a leak you can’t find or a
+					toilet that won’t stop running.
+				</li>
+				<li class="principle__feeling typeBody">
+					<strong class="principle__strong">Wary</strong> of letting a stranger into your home, or of paying for another
+					bodge job.
+				</li>
+				<li class="principle__feeling typeBody">
+					<strong class="principle__strong">Fed up</strong> with chasing tradesmen who don’t call back, don’t turn up or
+					won’t give you a straight price.
+				</li>
+			</ul>
+			<p class="typeBody">I’ve seen it all in over 30 years on the tools, and it doesn’t have to be this way.</p>
+			<p class="typeBody">That’s why I run my plumbing and heating business on one simple principle:</p>
+		</div>
+		<div class="principle__outro" data-js-reveal>
+			<p class="principle__statement typeBody">
+				to do every job properly, first time, and to treat your home as if it were my own.
 			</p>
 			<p class="typeBody">
-				If the boiler has stopped, a radiator won’t heat up or the shower runs cold, I can sort it.
-				The same goes for leaks, taps and toilets.
-			</p>
-			<p class="typeBody">
-				I’ll come and look, tell you what needs doing and what it’ll cost, and then do the work.
+				I’ll tell you straight what needs doing and what it’ll cost, then get it sorted, so you can get back
+				to normal with the heating on and the kettle boiling. <strong class="principle__strong">Lovely jubbly.</strong>
 			</p>
 		</div>
 	</div>
@@ -70,28 +88,61 @@ import nigel from '../../assets/nigel.jpeg';
 		display: block;
 	}
 
+	/* Block flow, not grid or flex, so the text can wrap around the floated photo. */
 	.principle__body {
 		display: flow-root;
 		width: 100%;
 		color: var(--color-navy);
 	}
 
-	/* The selfie has Nigel right of centre, so the square crop leans that way. */
-	.principle__photo {
+	.principle__intro > * + *,
+	.principle__outro > * + * {
+		margin-top: 20px;
+	}
+
+	/* The principle reads on from the intro's last line. */
+	.principle__outro {
+		margin-top: 6px;
+	}
+
+	.principle__feelings {
+		margin: 0;
+		padding-left: 1.25em;
+		list-style: disc;
+	}
+
+	.principle__strong,
+	.principle__statement {
+		font-weight: 700;
+	}
+
+	/* The photo floats at every width and shrinks on narrow screens so the text column stays readable. */
+	.principle__figure {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 10px;
 		float: right;
-		width: clamp(120px, 30vw, 200px);
+		width: clamp(112px, 28vw, 180px);
+		margin: 4px 0 16px clamp(16px, 4vw, 40px);
+		text-align: center;
+	}
+
+	.principle__headshot {
+		display: block;
+		width: 100%;
 		height: auto;
 		aspect-ratio: 1;
-		margin: 4px 0 16px clamp(16px, 4vw, 40px);
-		border: 5px solid var(--color-white);
-		border-radius: 24px;
+		border: 6px solid var(--color-line);
+		border-radius: 50%;
 		object-fit: cover;
+		/* The selfie has Nigel right of centre, so the square crop leans that way. */
 		object-position: 64% 40%;
 		box-shadow: 0 10px 30px rgba(6, 38, 76, 0.12);
 	}
 
-	.principle__text > * + * {
-		margin-top: 20px;
+	.principle__name {
+		color: var(--color-navy);
 	}
 
 	@media (min-width: 810px) {

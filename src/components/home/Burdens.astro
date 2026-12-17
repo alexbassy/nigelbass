@@ -1,170 +1,177 @@
 ---
 import { burdens, responses } from '../../data/home';
+
+// Each worry paired with Nigel's answer, side by side, joined by a short run of pipe.
+const pairs = burdens.map((problem, i) => ({ problem, fix: responses[i] }));
 ---
 
 <section class="burdens">
-	<div class="burdens__card">
-		<div class="burdens__column" data-js-reveal>
-			<h2 class="burdens__heading typeCardTitle">Your Problem</h2>
-			<ul class="burdens__list -problem">
-				{
-					burdens.map((burden) => (
-						<li class="burdens__item typeBody">
-							<svg class="burdens__icon -cross" viewBox="0 0 20 20" aria-hidden="true">
-								<circle class="burdens__iconRing" cx="10" cy="10" r="9.5" />
-								<path class="burdens__iconMark" d="M7 7l6 6M13 7l-6 6" />
-							</svg>
-							{burden}
-						</li>
-					))
-				}
-			</ul>
-		</div>
-		<div class="burdens__column" data-js-reveal>
-			<h2 class="burdens__heading -solution typeCardTitle">My Solution</h2>
-			<ul class="burdens__list -solution">
-				{
-					responses.map((response) => (
-						<li class="burdens__item typeBody">
-							<svg class="burdens__icon -check" viewBox="0 0 20 20" aria-hidden="true">
-								<circle class="burdens__iconRing" cx="10" cy="10" r="10" />
-								<path class="burdens__iconMark" d="M6 10.4l2.6 2.6L14 7.6" />
-							</svg>
-							{response}
-						</li>
-					))
-				}
-			</ul>
-		</div>
+	<h2 class="burdens__title typeDisplay" data-js-reveal>Sound familiar?</h2>
+	<div class="burdens__labels typeCaption" aria-hidden="true">
+		<span>Your problem</span>
+		<span>How I sort it</span>
 	</div>
+	<ol class="burdens__rows">
+		{
+			pairs.map(({ problem, fix }) => (
+				<li class="burdens__row" data-js-reveal>
+					<p class="burdens__problem typeBody">{problem}</p>
+					<svg class="burdens__joint" viewBox="0 0 48 24" aria-hidden="true">
+						<path class="burdens__pipe" d="M2 12h38" />
+						<path class="burdens__flow" d="M2 12h38" />
+						<path class="burdens__head" d="M34 6l7 6-7 6" />
+					</svg>
+					<p class="burdens__fix typeBody">
+						<span class="burdens__hidden">My solution: </span>
+						{fix}
+					</p>
+				</li>
+			))
+		}
+	</ol>
 </section>
 
 <style>
 	.burdens {
-		width: 100%;
-		max-width: 900px;
-		margin: 0 auto;
-		padding: 0 10px;
-	}
-
-	.burdens__card {
-		display: flex;
-		flex-direction: column;
-		gap: 20px;
-		padding: 10px;
-		border: 1px solid var(--color-line-soft);
-		border-radius: 25px;
-		background: var(--color-white);
-		box-shadow: 0 10px 30px rgba(6, 38, 76, 0.04);
-	}
-
-	.burdens__column {
 		display: flex;
 		flex-direction: column;
 		align-items: center;
-		gap: 10px;
-		min-width: 0;
+		gap: 20px;
+		width: 100%;
+		max-width: 940px;
+		margin: 0 auto;
+		padding: 0 20px;
 	}
 
-	.burdens__heading {
-		padding-top: 10px;
+	.burdens__title {
 		text-align: center;
 	}
 
-	.burdens__heading.-solution {
-		font-weight: 600;
-		color: var(--color-blue);
+	/* Column labels, shown only when the rows are side by side. */
+	.burdens__labels {
+		display: none;
 	}
 
-	.burdens__list {
+	.burdens__rows {
 		display: flex;
 		flex-direction: column;
-		gap: 8px;
+		gap: 32px;
 		width: 100%;
 		margin: 0;
-		padding: 20px;
-		border: 1px solid var(--color-line-soft);
-		border-radius: 20px;
+		padding: 0;
 		list-style: none;
 	}
 
-	.burdens__list.-problem {
-		background: var(--color-canvas);
-	}
-
-	.burdens__list.-solution {
-		border-style: solid;
-		border-color: var(--color-deep);
-		background: var(--color-navy);
-	}
-
-	.burdens__item {
+	/* On a phone the answer sits under its worry, with the pipe turned to run down. */
+	.burdens__row {
 		display: flex;
+		flex-direction: column;
 		align-items: center;
-		gap: 10px;
 	}
 
-	.burdens__list.-solution .burdens__item {
+	.burdens__problem,
+	.burdens__fix {
+		width: 100%;
+		margin: 0;
+		padding: 14px 18px;
+		border-radius: 16px;
+	}
+
+	.burdens__problem {
+		border: 1px dashed var(--color-line);
+		background: var(--color-white);
+		color: var(--color-navy);
+	}
+
+	.burdens__fix {
+		background: var(--color-navy);
 		color: var(--color-canvas);
+		font-weight: 600;
 	}
 
-	.burdens__icon {
-		display: block;
-		width: 20px;
-		height: 20px;
+	/* Read out by screen readers, which don't see the column labels. */
+	.burdens__hidden {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.burdens__joint {
 		flex: none;
+		width: 40px;
+		height: 20px;
+		margin: 4px 0;
+		rotate: 90deg;
 		fill: none;
-		stroke-width: 1.6;
 		stroke-linecap: round;
 		stroke-linejoin: round;
 	}
 
-	.burdens__icon.-cross .burdens__iconRing {
-		fill: var(--color-white);
+	.burdens__pipe {
 		stroke: var(--color-line);
-		stroke-width: 1;
+		stroke-width: 6;
 	}
 
-	.burdens__icon.-cross .burdens__iconMark {
-		stroke: var(--color-alert);
-		stroke-width: 1.4;
+	/* A little water running through the joint, towards the answer. */
+	.burdens__flow {
+		stroke: var(--color-blue);
+		stroke-width: 2;
+		stroke-dasharray: 4 8;
+		animation: burdens-flow 1.2s linear infinite;
 	}
 
-	.burdens__icon.-check .burdens__iconRing {
-		fill: var(--color-white);
+	.burdens__head {
+		stroke: var(--color-blue);
+		stroke-width: 2.2;
 	}
 
-	.burdens__icon.-check .burdens__iconMark {
-		stroke: var(--color-navy);
-		stroke-width: 1.8;
+	@keyframes burdens-flow {
+		to {
+			stroke-dashoffset: -12;
+		}
 	}
 
-	@media (min-width: 1200px) {
-		.burdens {
-			padding: 0;
+	@media (prefers-reduced-motion: reduce) {
+		.burdens__flow {
+			animation: none;
 		}
 	}
 
 	@media (min-width: 810px) {
-		.burdens__card {
-			flex-direction: row;
-			gap: 10px;
-			padding: 25px;
+		.burdens__labels {
+			display: grid;
+			grid-template-columns: 1fr 56px 1fr;
+			width: 100%;
+			color: var(--color-blue);
 		}
 
-		.burdens__column {
-			flex: 1 1 0;
-			gap: 20px;
+		.burdens__labels span {
+			padding-left: 18px;
 		}
 
-		.burdens__heading {
-			padding-top: 0;
+		.burdens__labels span:last-child {
+			grid-column: 3;
 		}
 
-		.burdens__list {
-			gap: 17px;
-			height: 100%;
-			padding: 25px;
+		.burdens__rows {
+			gap: 16px;
+		}
+
+		.burdens__row {
+			display: grid;
+			grid-template-columns: 1fr 56px 1fr;
+			align-items: center;
+		}
+
+		.burdens__joint {
+			justify-self: center;
+			width: 48px;
+			height: 24px;
+			margin: 0;
+			rotate: none;
 		}
 	}
 </style>
