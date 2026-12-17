@@ -16,6 +16,24 @@ export const services = [
   },
 ] as const;
 
+// The worries people have when something goes wrong, in their words, each answered by the
+// matching line in `responses`.
+export const burdens = [
+  "My boiler’s packed up and it’s freezing.",
+  "There’s a leak and I can’t find it.",
+  "I’ve been stung by a cowboy before.",
+  "I’m dreading a nasty surprise bill.",
+  "Tradesmen never turn up when they say.",
+] as const;
+
+export const responses = [
+  "Heating and hot water back on, sharpish.",
+  "I’ll find the leak and fix it properly.",
+  "Gas Safe, with 30+ years on the tools.",
+  "A clear price before I start. £70 callout.",
+  "I turn up on time and keep you posted.",
+] as const;
+
 export const steps = [
   {
     number: "01",
