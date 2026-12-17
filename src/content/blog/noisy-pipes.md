@@ -3,7 +3,6 @@ title: Why your pipes bang, knock and gurgle
 description: Banging when you turn off a tap, ticking when the heating comes on, gurgling radiators. What each noise usually means.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 Houses make noises, and pipes make more than most. Some are harmless. Some are telling you something, and a few are telling you to call someone today. After 30 years I can usually tell what’s wrong from the noise alone, and I’m often asked to do impressions of them over the phone, which makes for some fairly hilarious phone conversations. Here’s how I’d read the most common ones.

@@ -3,7 +3,6 @@ title: Plumbing on an office or commercial fit-out
 description: Office kitchens, washrooms and refurbishments work differently from a house. Here’s how the plumbing fits into a commercial project.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 As well as homes, I work on offices, shops, studios and other commercial spaces across London. The plumbing itself is much the same: water in, water out, and nothing leaking in between. But the way the job is run is quite different, and if you’re used to having a bathroom done at home, a fit-out can come as a surprise. If you’re managing one, or you’re a business owner about to have your office redone, here’s what to expect.

@@ -3,7 +3,6 @@ title: How to reseal a bath or shower
 description: Black, peeling silicone isn’t just ugly. Once it lifts, water gets behind it. Redoing it is a tidy job if you take your time.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 The line of silicone around a bath or shower tray does a much more important job than people think. It’s what stops water getting into the wall and the floor behind it. When it goes mouldy, cracks or peels away, water starts creeping in every time you shower. You won’t see it for months. Then one day there’s a brown stain on the kitchen ceiling below.

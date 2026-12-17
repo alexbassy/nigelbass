@@ -3,7 +3,6 @@ title: How to fix a dripping tap
 description: A dripping tap wastes water and drives you mad at night. Most of the time it’s a worn washer or cartridge, which is a cheap part.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 There’s something about a dripping tap that gets under your skin. You don’t notice it all day, then you get into bed and it’s all you can hear. Drip. Drip. Drip. It’s not just annoying. A tap that drips steadily can waste thousands of litres a year, and if it’s the hot tap, you’re paying to heat that water too.

@@ -3,7 +3,6 @@ title: How to behave in a customer’s home
 description: For young plumbers. Good work gets you paid. How you treat people’s homes is what gets you recommended** **a**n**d** **w**i**l**l** **h**e**l**p** **k**e**e**p** **y**o**u bus**y with **a ros**ter of** **r**e**t**u**r**n**i**n**g** **c**l**i**e**n**t**s**.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 Most of my work comes from people recommending me to friends, family and neighbours. They don’t recommend me because my joints are neat, though they are. They recommend me because I turned up when I said I would, didn’t wreck the place, charged fairly, and explained what I was doing in a way that made sense. Nobody has ever told a neighbour, “He used a lovely bit of solder.” Plenty have said, “He took his boots off and hoovered up after himself.”

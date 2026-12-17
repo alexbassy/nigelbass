@@ -3,7 +3,6 @@ title: "Plumbing, heating, gas or commercial: which way should you go?"
 description: For young plumbers. Once you’re qualified, the trade splits into a few different paths. Here’s what each one is like day to day.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 “Plumber” covers a lot of different jobs. The person who fixes your dripping tap, the engineer who services your boiler and the crew running pipework through a twenty-storey tower are all plumbers, but their days look nothing alike. Once you’ve got the basics under your belt, you’ll start to find out which kind of work suits you. I’ve done most of it over 30 years, so here’s my honest take on each.

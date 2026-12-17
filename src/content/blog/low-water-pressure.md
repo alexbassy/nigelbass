@@ -3,7 +3,6 @@ title: Low water pressure? What to check first
 description: Weak taps and a feeble shower have lots of possible causes. Some you can check yourself before you call anyone out.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 “My water pressure’s rubbish” is one of the most common things I hear. Sometimes it’s a two-minute fix. Sometimes it’s the way the house was plumbed eighty years ago. And sometimes it’s nothing to do with the house at all. Here’s how to narrow it down, so that if you do need a plumber, you can tell them exactly what’s going on.

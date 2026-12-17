@@ -3,7 +3,6 @@ title: Boiler stopped on a freezing morning? Check the condensate pipe
 description: When the temperature drops below zero, a frozen condensate pipe is the most likely reason your boiler has packed in. Here’s how to thaw it safely.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 Every time we have a cold snap, my phone is like a non-stop karaoke machine from first thing in the morning. A lot of those calls turn out to be the same thing: a frozen condensate pipe. The good news is you can usually fix it yourself, often in less time than it takes me to get to you.

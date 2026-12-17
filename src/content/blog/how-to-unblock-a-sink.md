@@ -3,7 +3,6 @@ title: How to unblock a sink without chemicals
 description: Though fairly disgusting for the average person to deal with, a slow or blocked kitchen or bathroom sink is usually something you can clear yourself with a plunger and a bucket.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 Most blocked sinks I see are kitchen sinks full of fat and food, or bathroom basins full of hair and soap. Before you reach for drain cleaner, try these. Chemical cleaners can damage older pipes and they’re nasty if they splash back on you, or worse, on me when I come to take the trap apart – only joking!

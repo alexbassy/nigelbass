@@ -3,7 +3,6 @@ title: "Plumbing words explained: a plain English glossary"
 description: TRV, stopcock, first fix, unvented cylinder. The words plumbers use, in plain English, so you know what we’re talking about.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 I try hard not to use jargon with customers, but after 30 years some of it creeps in without me noticing. I once spent five minutes explaining to a lovely retired couple that their lockshield needed adjusting and the TRV was sticking. They nodded politely the whole way through. When I’d finished, the husband said, “So, is it the radiator?” Fair enough. Since then I’ve tried to say “the valve on the end of the radiator” instead.

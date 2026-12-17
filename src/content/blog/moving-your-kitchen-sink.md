@@ -3,7 +3,6 @@ title: Moving your kitchen sink, dishwasher or washing machine
 description: Want the sink under the window or on an island? Changed your mind halfway through a kitchen fit? What moving kitchen plumbing involves.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 A new kitchen is the perfect time to put the sink where you actually want it. Most kitchens I walk into have the sink where it is because that’s where it was in 1965, not because it’s the best place for it. And it’s very common to change your mind once the old units are out and you can finally see the space. Here’s what you need to know before you move anything, and what it means if you change your mind partway through.

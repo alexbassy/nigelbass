@@ -3,7 +3,6 @@ title: Combi, system or regular boiler? The differences explained
 description: Which type of boiler you have changes how your hot water works, what can go wrong, and what to replace it with. Here’s how to tell them apart.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 When I ask someone on the phone “what kind of boiler have you got?”, the answer is usually “a white one”. That’s fine. Most people never need to know, until something goes wrong or it’s time to replace it. But the type of boiler you have changes how your hot water works, what can go wrong, and what makes sense when it’s time for a new one. Here’s how to tell, and what the difference means for you.

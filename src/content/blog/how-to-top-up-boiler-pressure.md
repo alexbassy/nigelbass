@@ -3,7 +3,6 @@ title: How to top up your boiler pressure
 description: Heating gone off and the gauge is near zero? Low pressure is one of the most common callouts I get, and you can usually sort it yourself in five minutes.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 If your combi or system boiler has stopped working and the pressure gauge on the front is sitting below 1 bar, there’s a good chance it’s just low on pressure. The boiler shuts itself down to protect itself. Topping it up is a job most people can do themselves, and it can save you a callout charge.

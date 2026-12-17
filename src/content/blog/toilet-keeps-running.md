@@ -3,7 +3,6 @@ title: Why your toilet keeps running, and how to stop it
 description: A toilet that won’t stop filling, or runs into the pan all day, can waste a lot of water. If you have any unusually high bill from Thames Water – or another water company if you’re outside of London – with no obvious reason for why (such as increased use of washing machine, or guests staying and using more water to bath/shower), these are the usual culprits.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 If you can hear your toilet hissing or trickling long after you’ve flushed, something in the cistern isn’t sealing properly. It might not sound like much, but a running toilet can waste hundreds of litres a day. That’s water you pay for twice if you’re on a meter, once coming in and again going down the drain. It’s also one of the easiest problems to fix yourself, once you know what you’re looking at.

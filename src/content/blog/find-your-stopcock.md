@@ -3,7 +3,6 @@ title: Find your stopcock before you need it
 description: When a pipe bursts, the first thing to do is turn the water off. Here’s where to find your stopcock, and what to do in the first ten minutes of a leak.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 If you take one thing from this blog, make it this: find your stopcock today, while nothing is going wrong. Go and look for it now. I’ll wait.

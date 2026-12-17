@@ -3,7 +3,6 @@ title: "Renovating a bathroom: the order of work"
 description: Who does what, and when, on a bathroom refit. Get the order right and it goes smoothly. Get it wrong and you pay twice.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 A bathroom is the smallest room in most houses and somehow the most complicated to redo. A refit involves a plumber, an electrician, a plasterer and a tiler, and sometimes a carpenter and a decorator too. All of them need to get in at the right moment, and most of them need the one before to have finished properly. When the order is right, it goes smoothly. When it isn’t, you end up paying someone to take tiles off so someone else can move a pipe. This is the order I’d plan it in.

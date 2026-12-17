@@ -3,7 +3,6 @@ title: Not happy with a plumber’s work? Here’s what to do
 description: A leak after the job, a botched installation, or a bill bigger than you agreed. Your rights, and the steps to take, from someone on the other side of it.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 Most plumbers want you to be happy. Our work depends on word of mouth, and one bad job travels round a street faster than ten good ones. But things do go wrong. Sometimes it’s an honest mistake, sometimes it’s a part that fails, and sometimes, I’m sorry to say, you get a bad one. Here’s what I’d do if I were in your shoes.

@@ -3,7 +3,6 @@ title: The first tools I’d buy as an apprentice plumber
 description: For young plumbers. You don’t need a van full of kit on day one. Here’s what’s worth buying first, and what can wait.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 When I started out, I wanted every tool in the catalogue. I spent my first few pay packets on shiny things I’d seen the older lads use, and most of what I bought that first year sat in a bag. Meanwhile, I borrowed the same pair of pipe cutters off my boss every day for a month because I hadn’t thought to buy my own.

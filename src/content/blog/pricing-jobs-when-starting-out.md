@@ -3,7 +3,6 @@ title: How to price a plumbing job when you’re starting out
 description: For young plumbers going self-employed. Pricing too low is the most common mistake I see. Here’s how to work out what to charge.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 When you first go out on your own, it’s tempting to price low to win work. I did it too. In my first year self-employed I was so pleased to have a full diary that it took me until the accountant’s letter to realise I’d barely made more than I had on wages, and I’d worked twice the hours for it. Cheap jobs fill your diary, leave you exhausted and don’t pay the bills. Here’s how I’d think about pricing if I were starting again.

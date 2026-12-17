@@ -3,7 +3,6 @@ title: First fix and second fix explained
 description: If you’re having building work done, you’ll hear these two phrases a lot. Here’s what they mean for the plumbing, and why the gap between them matters.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 On any renovation, extension or new build, the plumbing goes in over two main visits, with other trades in between. Builders call them first fix and second fix. You’ll hear them from every trade on site, because electricians, carpenters and heating engineers all work the same way. If you’re planning building work, it really helps to know what happens at each one, because the decisions you make before first fix decide how smoothly everything after it goes.

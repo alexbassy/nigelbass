@@ -3,7 +3,6 @@ title: Changed your mind about where the toilet or shower goes?
 description: It happens on almost every bathroom job. Here’s what moving things involves at each stage, and how to keep the cost down.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 You’ve seen the room stripped back to the brick, and now the toilet looks wrong on that wall. Or you’ve stood where the basin is going and realised you’ll bang your head on the window every time you brush your teeth. It happens on most bathroom jobs I do. Don’t be embarrassed to say so. It’s your bathroom, and you’ll be using it every day for years. The trick is to say it as early as you can.

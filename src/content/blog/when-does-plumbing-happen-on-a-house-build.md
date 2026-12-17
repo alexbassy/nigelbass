@@ -3,7 +3,6 @@ title: When does the plumbing happen on a house build or extension?
 description: From the groundworks to the final handover, the plumber is on site at several stages. Here’s the order of work, and when you need decisions made.
 pubDate: 2026-12-17
 author: Nigel Bass
-draft: true
 ---
 
 People are often surprised how early a plumber gets involved in a build, and how many times we come back. On a new house or a big extension, I’ll usually be on site four or five times over several months, sometimes for an afternoon, sometimes for a fortnight. Every project is different, but the order is much the same, and knowing it helps you make the right decisions at the right time. Here’s how it usually goes.
