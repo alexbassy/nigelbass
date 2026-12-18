@@ -209,7 +209,7 @@ for (const line of lines) {
 // Water flows at the same speed on every line, with a slug for about every 420 units of line.
 const flows = lines.map((line) => {
 	const length = segmentsOf(line).reduce((sum, [a, b]) => sum + Math.hypot(b[0] - a[0], b[1] - a[1]), 0);
-	const duration = length / 120;
+	const duration = length / 70;
 	const count = Math.max(1, Math.round(length / 420));
 	return {
 		d: roundedPath(line.points, { closed: line.closed }),
