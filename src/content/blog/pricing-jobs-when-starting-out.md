@@ -44,7 +44,7 @@ The same goes for the trip to the merchant. If a job needs a part you haven’t 
 
 There’s no one right way. Most plumbers use a mix:
 
-- **A callout charge** covers you turning up and the first bit of work. Mine is £70 for domestic jobs in London. It also puts off people who just want free advice.
+- **A callout charge** covers you turning up to do the work. Mine is £120 for domestic jobs in London, with the cost of the job on top. I don’t charge for coming to diagnose the problem or giving an estimate over the phone.
     
 - **An hourly or day rate** for work where you can’t tell how long it’ll take, like tracing a leak.
     

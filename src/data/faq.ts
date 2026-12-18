@@ -10,7 +10,12 @@ export const faqItems: readonly FaqItem[] = [
   {
     question: "How much is a callout?",
     answer:
-      "A callout for standard domestic plumbing and heating jobs is £70. Larger jobs are quoted first.",
+      "For standard domestic plumbing and heating jobs, the callout charge is £120, plus the cost of the job. You only pay it when I’m called out to fix something. It’s free for me to come and diagnose the problem or give you an estimate over the phone. Larger jobs are quoted first.",
+  },
+  {
+    question: "Do you offer free estimates?",
+    answer:
+      "Yes. I can come and diagnose the problem, or give you an estimate over the phone, for free. Fill in the contact form and I’ll call you.",
   },
   {
     question: "Which areas do you cover?",

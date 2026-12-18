@@ -83,13 +83,6 @@ describe("POST /api/contact", () => {
     expect(email.html).toContain('href="tel:07700900123"');
   });
 
-  it("leaves the phone out when none is given", async () => {
-    passingTurnstile();
-    await worker.fetch(post({ ...validBody, phone: "" }), makeEnv());
-    const email = vi.mocked(sendWithResend).mock.calls[0]?.[1] as ContactEmail;
-    expect(email.text).not.toContain("Phone");
-  });
-
   it("escapes HTML in what the visitor typed", async () => {
     passingTurnstile();
     await worker.fetch(
@@ -183,6 +176,7 @@ describe("POST /api/contact", () => {
     ["an email with a line break", { email: "jane@example.com\nBcc: x@y.z" }],
     ["a job type not on the list", { jobType: "Rocket repair" }],
     ["no message", { message: "  " }],
+    ["no phone", { phone: "" }],
     ["a phone with letters", { phone: "call me maybe" }],
     ["a message over 5,000 characters", { message: "x".repeat(5_001) }],
   ])("refuses %s", async (_, change) => {

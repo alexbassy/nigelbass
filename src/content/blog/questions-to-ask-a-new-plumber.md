@@ -37,7 +37,7 @@ With repairs, an exact price isn’t always possible until the floor is up or th
 
 ## “What does your callout charge cover?”
 
-Callout charges vary a great deal. Some include the first hour of labour, others cover only the visit itself, and some plumbers charge more in the evenings and at weekends. Ask what you’ll pay if the job turns out to be a two-minute fix, and what you’ll pay if it needs parts or a second visit. For the record, mine is £70 for domestic jobs, and I’ll always tell you what’s next before I do it. Another thing to note: a callout covers the time the plumber spends diagnosing or, if you’re really lucky, fixing the problem. It does not account for the bloody extortionate cost of parking in London, pardon my French. If you’re able to secure a visitor’s parking permit at or near your address, your plumber will be very grateful.&#32;
+Callout charges vary a great deal. Some include the first hour of labour, others cover only the visit itself, and some plumbers charge more in the evenings and at weekends. Ask what you’ll pay if the job turns out to be a two-minute fix, and what you’ll pay if it needs parts or a second visit. For the record, mine is £120 for domestic jobs, plus the cost of the job, and you only pay it if you call me out to fix something. I’ll come and diagnose the problem, or give you an estimate over the phone, for free, and I’ll always tell you what’s next before I do it. Another thing to note: a callout charge does not account for the bloody extortionate cost of parking in London, pardon my French. If you’re able to secure a visitor’s parking permit at or near your address, your plumber will be very grateful.&#32;
 
 ## “Who will actually do the work?”
 

@@ -30,7 +30,7 @@ export const responses = [
   "Heating and hot water back on, sharpish.",
   "I’ll find the leak and fix it properly.",
   "Gas Safe, with 30+ years in the trade.",
-  "A clear price before I start. £70 callout.",
+  "Free estimates, and a clear price before I start.",
   "I turn up on time and keep you posted.",
 ] as const;
 
@@ -38,12 +38,12 @@ export const steps = [
   {
     number: "01",
     title: "Send a request",
-    body: "Tell me what the problem is and where you are.",
+    body: "Fill in the form and I’ll call you.",
   },
   {
     number: "02",
     title: "Book a consultation",
-    body: "I come and look at the job.",
+    body: "I come and look at the job and give you a free estimate.",
   },
   {
     number: "03",

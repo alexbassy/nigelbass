@@ -154,9 +154,8 @@ const validatedEmail = (body: SubmissionBody): string | undefined => {
 
 // Digits, spaces and the usual phone punctuation only.
 const validatedPhone = (body: SubmissionBody): string | undefined => {
-  const phone = optionalString(body, "phone", 30);
-  if (phone === undefined) return undefined;
-  if (phone && !/^[+\d\s().-]{6,30}$/.test(phone)) return undefined;
+  const phone = requiredString(body, "phone", 30);
+  if (!phone || !/^[+\d\s().-]{6,30}$/.test(phone)) return undefined;
   return phone;
 };
 
@@ -214,28 +213,17 @@ const validateSubmission = (
   const phone = validatedPhone(body);
   const jobType = requiredString(body, "jobType", 100);
   const message = requiredString(body, "message", 5_000);
-  if (
-    !name ||
-    !email ||
-    phone === undefined ||
-    !jobType ||
-    !isJobType(jobType) ||
-    !message
-  )
+  if (!name || !email || !phone || !jobType || !isJobType(jobType) || !message)
     return undefined;
 
   return contactEmail(env, email, name, [
     { label: "Name", value: name },
     { label: "Email", value: email, href: `mailto:${email}` },
-    ...(phone
-      ? [
-          {
-            label: "Phone",
-            value: phone,
-            href: `tel:${phone.replace(/[^+\d]/g, "")}`,
-          },
-        ]
-      : []),
+    {
+      label: "Phone",
+      value: phone,
+      href: `tel:${phone.replace(/[^+\d]/g, "")}`,
+    },
     { label: "Job", value: jobType },
     { label: "Message", value: message },
   ]);

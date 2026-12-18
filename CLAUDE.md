@@ -7,7 +7,7 @@ Marketing site for Nigel Bass, a plumbing and heating engineer.
 - **Who:** Nigel Bass, plumbing and heating engineer, 30+ years' experience.
 - **Registration:** Gas Safe registered. Registration number not known yet; add it once Nigel provides it.
 - **Based:** Enfield, London. **Covers:** all of London.
-- **Domestic work:** standard plumbing and heating jobs for individual clients. Callout charge **£70**.
+- **Domestic work:** standard plumbing and heating jobs for individual clients. Diagnosis visits and phone estimates are free. If he’s called out to fix something, the callout charge is **£120** plus the cost of the job.
 - **Larger work:** renovations, office and corporate/commercial projects, quoted per job.
 - Copy is British English (colour, licence, centre) and prices are in £.
 
@@ -28,7 +28,7 @@ Marketing site for Nigel Bass, a plumbing and heating engineer.
   - Avoid the "it's not this, it's that" setup.
   - Say "in the trade", never "on the tools".
 - **Design:** copied from `../atlantic-editorial` (fonts, colours, components, home sections), minus its Packages/plans, Coaching and testimonials. Hero facts, FAQ and bio are draft copy in `src/data/` and `src/components/home/About.astro`, to check with Nigel.
-- **Contact:** contact form, plus phone and email.
+- **Contact:** contact form, plus phone and email. The form requires a phone number, because Nigel calls people back.
 - **Photos:** Unsplash, credited where the licence asks for it. Replace with Nigel's own job photos when available.
 - **No tracking or analytics** for now, so no consent banner is needed.
 

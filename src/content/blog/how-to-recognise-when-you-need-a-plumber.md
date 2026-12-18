@@ -63,4 +63,4 @@ After all these years, the best early warnings I know of are a homeowner’s own
 
 Most plumbers would rather have a quick look at something small than be called out to something big and dangerous. If you’re unsure, ring and describe what you’re seeing. A good plumber will tell you honestly whether it needs a visit or whether you can keep an eye on it for now. And if it turns out to be nothing at all? Well, lovely jubbly. You’ve lost nothing, and you’ll sleep better for asking.
 
-I’m based in Enfield and cover the whole of London, and my callout charge is £70 for domestic (meaning non-business premises) jobs. If something on this list sounds like what you’re experiencing right now, [get in touch](/contact) and we’ll get it sorted.
+I’m based in Enfield and cover the whole of London, and I’ll come and diagnose the problem, or give you an estimate over the phone, for free. If you call me out to fix it, my callout charge is £120 for domestic (meaning non-business premises) jobs, plus the cost of the job. If something on this list sounds like what you’re experiencing right now, [get in touch](/contact) and we’ll get it sorted.

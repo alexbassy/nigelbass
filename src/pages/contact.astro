@@ -11,7 +11,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAA
 
 <Layout
 	title="Contact • Nigel Bass Plumbing & Heating"
-	description="Tell me what’s going on with your plumbing or heating and I’ll get back to you. Based in Enfield, covering all of London."
+	description="Tell me what’s going on with your plumbing or heating and I’ll call you. Based in Enfield, covering all of London."
 >
 	<main class="contactPage">
 		<section class="contactHero">
@@ -19,8 +19,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAA
 				Tell me what needs <span class="contactHero__accent">fixing</span>
 			</h1>
 			<p class="contactHero__invitation typeLead">
-				Leak, boiler, radiators or a bigger project? Send me a message with what’s going on and
-				where you are, and I’ll get back to you.
+				Leak, boiler, radiators or a bigger project? Fill in the form with what’s going on and
+				where you are, and I’ll call you.
 			</p>
 		</section>
 
@@ -38,8 +38,8 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAA
 						<label class="message__label typeSmall" for="contact-email">Email</label>
 					</div>
 					<div class="message__field">
-						<input id="contact-phone" class="message__control typeSmall" type="tel" name="phone" autocomplete="tel" maxlength="30" placeholder=" " />
-						<label class="message__label typeSmall" for="contact-phone">Phone (optional)</label>
+						<input id="contact-phone" class="message__control typeSmall" type="tel" name="phone" autocomplete="tel" minlength="6" maxlength="30" pattern="[+0-9\s\(\).\-]{6,30}" title="Please enter a valid phone number" placeholder=" " required />
+						<label class="message__label typeSmall" for="contact-phone">Phone number</label>
 					</div>
 					<div class="message__field">
 						<select id="contact-job" class="message__control -select typeSmall" name="jobType" required>
@@ -78,7 +78,7 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || '0x4AAAAAA
 				</div>
 				<div class="message__success" role="status" aria-live="polite" hidden data-js-contact-success>
 					<h2 class="typeDisplay">Thanks, message sent</h2>
-					<p class="typeLead">I’ll get back to you as soon as I can.</p>
+					<p class="typeLead">I’ll call you as soon as I can.</p>
 				</div>
 			</form>
 		</section>
